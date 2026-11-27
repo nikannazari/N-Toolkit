@@ -27,7 +27,8 @@ AVAILABLE_TOOLS = [
     "pytool",
     "webkit",
     "securekit",
-    "creator"
+    "creator",
+    "termilator",
     # "ffmpeg",
     # "autogit",
     # "sysinfo",
