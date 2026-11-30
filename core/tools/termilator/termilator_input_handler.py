@@ -30,7 +30,20 @@ termilator = _load_module("termilator.py" , "termilator_core")
 validator = _load_module("termilator_validators.py" , "termilator_validator")
 
 def execute_command(command: str , args: list):
-    pass
+    if command == "color":
+        if len(args) != 1:
+            termilator.err("Wrong usage")
+            termilator.warn("   color <hex code>")
+            termilator.warn("   color palette")
+            return
+            
+        hex = args[0]
+        Color = termilator.Color()
+    if hex == "palette":
+        Color.color_palette()
+
+    else:
+        Color.hex_color(hex)
 
 
 def show_help():
