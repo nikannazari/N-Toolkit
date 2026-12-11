@@ -39,11 +39,11 @@ def execute_command(command: str , args: list):
             
         hex = args[0]
         Color = termilator.Color()
-    if hex == "palette":
-        Color.color_palette()
+        if hex == "palette":
+            Color.color_palette()
 
-    else:
-        Color.hex_color(hex)
+        else:
+            Color.hex_color(hex)
 
 
 def show_help():
