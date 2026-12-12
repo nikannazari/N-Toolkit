@@ -3,7 +3,14 @@ termilator.py - Core logic of Termilator
 """
 
 import os
+import shlex
+import pyfiglet
+import random
+import shutil
+from pathlib import Path
 from colorama import Fore , Style
+
+from src.services.custom_input import CustomInput
 
 
 TOOL_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -98,4 +105,169 @@ class Color:
             )
 
         print(f"  {Fore.YELLOW}{'─' * 65}{Style.RESET_ALL}\n")
+        
+
+class ASCII:
+    def __init__(self):
+        self.fonts = pyfiglet.FigletFont.getFonts()
+        self.famous_fonts = ['standard' , 'slant' , 'big' , 'small' , 'block' , 'banner' , 'digital' , 'doom' , 'shadow' , 'smslant']
+
+    def ascii_help(self):
+        print(f"\n{Fore.CYAN}{Style.BRIGHT}╔══════════════════════════════════════════════╗")
+        print(f"║              ASCII ART GENERATOR             ║")
+        print(f"╠══════════════════════════════════════════════╣{Style.RESET_ALL}")
+        print(f"{Fore.CYAN}║                                              ║")
+        print(f"║  {Fore.YELLOW}1.{Fore.GREEN} Generate ASCII Art                       {Fore.CYAN}║")
+        print(f"║  {Fore.YELLOW}2.{Fore.GREEN} List Famous Available Fonts              {Fore.CYAN}║")
+        print(f"║  {Fore.YELLOW}3.{Fore.GREEN} List All Available Fonts                 {Fore.CYAN}║")
+        print(f"║  {Fore.YELLOW}4.{Fore.GREEN} Random Font                              {Fore.CYAN}║")
+        print(f"║  {Fore.YELLOW}5.{Fore.GREEN} Text Alignment                           {Fore.CYAN}║")
+        print(f"║  {Fore.YELLOW}6.{Fore.GREEN} Save ASCII Art                           {Fore.CYAN}║")
+        print(f"║                                              ║")
+        print(f"║  {Fore.YELLOW}0.{Fore.RED} Back                                     {Fore.CYAN}║")
+        print(f"╚══════════════════════════════════════════════╝{Style.RESET_ALL}")
+
+    def generate_ascii(self):
+        prompt = f"{Fore.MAGENTA}text{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        user_input = input(prompt)
+        
+        prompt = f"{Fore.MAGENTA}font{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        user_font = input(prompt)
+        
+        if user_font not in self.fonts:
+            err("Font is not available")
+            warn("Type 2 for list of fonts")
+            return
+        
+        text = pyfiglet.figlet_format(user_input, font=user_font)
+        
+        prompt = f"{Fore.MAGENTA}align [left,right,center]{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        user_alignment = input(prompt)
+        print(self.align_ascii(text , user_alignment))
+
+    def list_famous_fonts(self):
+        print(f"\n{Fore.CYAN}{Style.BRIGHT}  Available ASCII Fonts{Style.RESET_ALL}")
+        print(f"  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
+
+        for index, font in enumerate(self.famous_fonts, start=1):
+            print(
+                f"  {Fore.YELLOW}[{Fore.RED}{index:02}{Fore.YELLOW}] "
+                f"{Fore.GREEN}{font}{Style.RESET_ALL}"
+            )
+
+        print(f"  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
+        print(f"{Fore.CYAN}[{Fore.RED}+{Fore.CYAN}] {Fore.GREEN}Total Fonts: {Fore.YELLOW}{len(self.famous_fonts)}{Style.RESET_ALL}\n")
+     
+    def list_all_fonts(self):
+        print(f"\n{Fore.CYAN}{Style.BRIGHT}  Available ASCII Fonts{Style.RESET_ALL}")
+        print(f"  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
+
+        for index, font in enumerate(self.fonts, start=1):
+            print(
+                f"  {Fore.YELLOW}[{Fore.RED}{index:02}{Fore.YELLOW}] "
+                f"{Fore.GREEN}{font}{Style.RESET_ALL}"
+            )
+
+        print(f"  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
+        print(f"{Fore.CYAN}[{Fore.RED}+{Fore.CYAN}] {Fore.GREEN}Total Fonts: {Fore.YELLOW}{len(self.fonts)}{Style.RESET_ALL}\n")
+
+    def random_font(self):
+        font = random.choice(self.fonts)
+        print(f"{Fore.GREEN}{font}{Style.RESET_ALL}")
+
+    def save_ascii(self):
+        prompt = f"{Fore.MAGENTA}text{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        user_input = input(prompt)
+        
+        prompt = f"{Fore.MAGENTA}font{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        user_font = input(prompt)
+        
+        if user_font not in self.fonts:
+            err("Font is not available")
+            warn("Type 2 for list of fonts")
+            return
+        
+        text = pyfiglet.figlet_format(user_input, font=user_font)
+        
+        prompt = f"{Fore.MAGENTA}align [left,right,center]{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        user_alignment = input(prompt)
+        text = self.align_ascii(text , user_alignment)
+        
+        print(text)
+        
+        prompt = f"{Fore.MAGENTA}path to save file{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        path = input(prompt)
+        path = Path(path)
+        
+        if path.is_file():
+            err("File already exists")
+            return
+        
+        try:
+            path.write_text(text, encoding="utf-8")
+            print(f"{Fore.YELLOW}[{Fore.RED}+{Fore.YELLOW}] {Fore.GREEN}File saved successfully!")
+        except OSError as e:
+            err(f"Could not save file: {e}")
+    
+    def align_ascii(self, text, alignment="center"):
+        width = shutil.get_terminal_size().columns
+
+        if alignment == "left":
+            return text.ljust(width)
+
+        elif alignment == "center":
+            return "\n".join(line.center(width) for line in text.splitlines())
+
+        elif alignment == "right":
+            return "\n".join(line.rjust(width) for line in text.splitlines())
+
+        else:
+            err("Invalid alignment")
+            return text
+    
+    def start(self):
+        termilator_input = CustomInput()
+    
+        while True:
+            try:
+                prompt = f"{Fore.MAGENTA}ascii{Style.RESET_ALL}{Fore.YELLOW} >>> {Style.RESET_ALL}"
+                    
+                user_input = termilator_input.get_input(prompt).strip()
+            except (EOFError, KeyboardInterrupt):
+                print(f"\n{Fore.CYAN}  Returning to Tool...{Style.RESET_ALL}\n")
+                return True
+
+            if not user_input:
+                continue
+            
+            parts = shlex.split(user_input)
+            command = parts[0].lower()
+            
+            if command in ["exit" , "quit" , "q" , "0"]:
+                print(f"\n{Fore.CYAN}  Returning to Tool...{Style.RESET_ALL}\n")
+                return True
+            
+            if command in ["help" , "?"]:
+                self.ascii_help()
+                continue
+            
+            if command == "clear":
+                os.system("clear" if os.name == "posix" else "cls")    
+                continue
+            
+            if command == "1":
+                self.generate_ascii()
+                
+            elif command == "2":
+                self.list_famous_fonts()
+
+            elif command == "3":
+                self.list_all_fonts()
+                
+            elif command == "4":
+                self.random_font()
+                
+            elif command == "6":
+                self.save_ascii()
+            
         
