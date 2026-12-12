@@ -275,25 +275,25 @@ class Banner:
     # def create_banner(self):
     #     pass
     
-    # def banner_menu(self):
-    #     print(f"\n{Fore.CYAN}{Style.BRIGHT}╔══════════════════════════════════════════════╗")
-    #     print("║                BANNER GENERATOR              ║")
-    #     print("╠══════════════════════════════════════════════╣")
-    #     print("║                                              ║")
-    #     print(f"║  {Fore.YELLOW}1.{Fore.GREEN} Create Banner                            {Fore.CYAN}║")
-    #     print(f"║  {Fore.YELLOW}2.{Fore.GREEN} Banner Styles Help                       {Fore.CYAN}║")
-    #     print(f"║  {Fore.YELLOW}3.{Fore.GREEN} Border Types Help                        {Fore.CYAN}║")
-    #     print(f"║  {Fore.YELLOW}4.{Fore.GREEN} Text Customization Help                  {Fore.CYAN}║")
-    #     print(f"║  {Fore.YELLOW}5.{Fore.GREEN} Colors Help                              {Fore.CYAN}║")
-    #     print(f"║  {Fore.YELLOW}6.{Fore.GREEN} Banner Examples                          {Fore.CYAN}║")
-    #     print("║                                              ║")
-    #     print(f"║  {Fore.YELLOW}0.{Fore.RED} Back                                     {Fore.CYAN}║")
-    #     print(f"╚══════════════════════════════════════════════╝{Style.RESET_ALL}")
+    def banner_menu(self):
+        print(f"\n{Fore.CYAN}{Style.BRIGHT}╔══════════════════════════════════════════════╗")
+        print("║                BANNER GENERATOR              ║")
+        print("╠══════════════════════════════════════════════╣")
+        print("║                                              ║")
+        print(f"║  {Fore.YELLOW}1.{Fore.GREEN} Create Banner                            {Fore.CYAN}║")
+        print(f"║  {Fore.YELLOW}2.{Fore.GREEN} Banner Styles Help                       {Fore.CYAN}║")
+        print(f"║  {Fore.YELLOW}3.{Fore.GREEN} Border Types Help                        {Fore.CYAN}║")
+        print(f"║  {Fore.YELLOW}4.{Fore.GREEN} Text Customization Help                  {Fore.CYAN}║")
+        print(f"║  {Fore.YELLOW}5.{Fore.GREEN} Colors Help                              {Fore.CYAN}║")
+        print(f"║  {Fore.YELLOW}6.{Fore.GREEN} Banner Examples                          {Fore.CYAN}║")
+        print("║                                              ║")
+        print(f"║  {Fore.YELLOW}0.{Fore.RED} Back                                     {Fore.CYAN}║")
+        print(f"╚══════════════════════════════════════════════╝{Style.RESET_ALL}")
 
-    #     return input(
-    #         f"\n{Fore.YELLOW}[{Fore.RED}?{Fore.YELLOW}] "
-    #         f"{Fore.GREEN}Select an option: {Style.RESET_ALL}"
-    #     )
+        return input(
+            f"\n{Fore.YELLOW}[{Fore.RED}?{Fore.YELLOW}] "
+            f"{Fore.GREEN}Select an option: {Style.RESET_ALL}"
+        )
 
     def start(self):
         termilator_input = CustomInput()
@@ -318,7 +318,7 @@ class Banner:
                 return True
             
             if command in ["help" , "?"]:
-                self.ascii_help()
+                self.banner_menu()
                 continue
             
             if command == "clear":
