@@ -272,8 +272,28 @@ class ASCII:
 
 
 class Banner:
-    # def create_banner(self):
-    #     pass
+    def create_banner(self):
+        prompt = f"{Fore.MAGENTA}Banner Title{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        self.banner_title = input(prompt)
+        
+        prompt = f"{Fore.MAGENTA}Banner Subtitle{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        self.banner_subtitle = input(prompt)
+        
+        prompt = f"{Fore.MAGENTA}Description (optional){Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        self.banner_description = input(prompt)
+        
+        prompt = f"{Fore.MAGENTA}Author (optional){Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        self.banner_author = input(prompt)
+        
+        prompt = f"{Fore.MAGENTA}Version (optional){Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        self.banner_version = input(prompt)
+        
+        prompt = f"{Fore.MAGENTA}Banner Style{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        self.banner_style = input(prompt)
+        
+        if self.banner_style not in ['Classic' , 'Simple' , 'Rounded' , 'ASCII' , 'Custom']:
+            err("Style not found in available styles")
+            warn("type 2")
     
     def banner_menu(self):
         print(f"\n{Fore.CYAN}{Style.BRIGHT}╔══════════════════════════════════════════════╗")
