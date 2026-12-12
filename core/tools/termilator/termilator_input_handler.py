@@ -45,6 +45,10 @@ def execute_command(command: str , args: list):
         else:
             Color.hex_color(hex)
 
+    if command == "ascii":
+        ascii = termilator.ASCII()
+        
+        ascii.start()
 
 def show_help():
     print(f"\n{Fore.CYAN}{Style.BRIGHT}  Terminal Toolkit Help{Style.RESET_ALL}")
