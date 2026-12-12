@@ -121,8 +121,8 @@ class ASCII:
         print(f"║  {Fore.YELLOW}2.{Fore.GREEN} List Famous Available Fonts              {Fore.CYAN}║")
         print(f"║  {Fore.YELLOW}3.{Fore.GREEN} List All Available Fonts                 {Fore.CYAN}║")
         print(f"║  {Fore.YELLOW}4.{Fore.GREEN} Random Font                              {Fore.CYAN}║")
-        print(f"║  {Fore.YELLOW}5.{Fore.GREEN} Text Alignment                           {Fore.CYAN}║")
-        print(f"║  {Fore.YELLOW}6.{Fore.GREEN} Save ASCII Art                           {Fore.CYAN}║")
+        # print(f"║  {Fore.YELLOW}5.{Fore.GREEN} Text Alignment                           {Fore.CYAN}║")
+        print(f"║  {Fore.YELLOW}5.{Fore.GREEN} Save ASCII Art                           {Fore.CYAN}║")
         print(f"║                                              ║")
         print(f"║  {Fore.YELLOW}0.{Fore.RED} Back                                     {Fore.CYAN}║")
         print(f"╚══════════════════════════════════════════════╝{Style.RESET_ALL}")
@@ -267,7 +267,7 @@ class ASCII:
             elif command == "4":
                 self.random_font()
                 
-            elif command == "6":
+            elif command == "5":
                 self.save_ascii()
             
         
