@@ -485,16 +485,16 @@ class Banner_Creator:
                 continue
             
             if command == "1":
-                self.generate_ascii()
+                self.create_banner()
                 
             elif command == "2":
-                self.list_famous_fonts()
+                self.banner_styles_help()
 
             elif command == "3":
-                self.list_all_fonts()
+                self.border_types_help()
                 
             elif command == "4":
-                self.random_font()
+                self.text_customization_help()
                 
             elif command == "5":
-                self.save_ascii()    
+                self.colors_help()    
