@@ -318,7 +318,7 @@ class Banner_Creator:
         if self.banner_color not in ['Cyan' , 'Green' , 'Red' , 'Yellow' , 'Magenta' , 'Blue' , 'White' , 'Custom HEX']:
             err("Banner Color is not available")
             warn("Type 5 for help")
-    
+
     def banner_menu(self):
         print(f"\n{Fore.CYAN}{Style.BRIGHT}╔══════════════════════════════════════════════╗")
         print("║                BANNER GENERATOR              ║")
@@ -338,7 +338,7 @@ class Banner_Creator:
             f"\n{Fore.YELLOW}[{Fore.RED}?{Fore.YELLOW}] "
             f"{Fore.GREEN}Select an option: {Style.RESET_ALL}"
         )
-        
+
     def banner_styles_help(self):
         print(f"\n{Fore.CYAN}{Style.BRIGHT}  BANNER STYLES HELP{Style.RESET_ALL}")
         print(f"  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
@@ -396,6 +396,38 @@ class Banner_Creator:
         print(f"\n  {Fore.GREEN}6. None{Style.RESET_ALL}")
         print("        Your Text")
         print("     No borders are displayed.")
+
+        print(f"\n  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
+
+    def text_customization_help(self):
+        print(f"\n{Fore.CYAN}{Style.BRIGHT}  TEXT CUSTOMIZATION HELP{Style.RESET_ALL}")
+        print(f"  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
+
+        print(f"\n  {Fore.MAGENTA}Available Text Options:{Style.RESET_ALL}")
+
+        print(f"\n  {Fore.GREEN}1. Title{Style.RESET_ALL}")
+        print("     The main heading displayed at the top of the banner.")
+
+        print(f"\n  {Fore.GREEN}2. Subtitle{Style.RESET_ALL}")
+        print("     Additional text displayed below the title.")
+
+        print(f"\n  {Fore.GREEN}3. Description{Style.RESET_ALL}")
+        print("     A short explanation or message inside the banner.")
+
+        print(f"\n  {Fore.GREEN}4. Author{Style.RESET_ALL}")
+        print("     Display the developer or author's name.")
+
+        print(f"\n  {Fore.GREEN}5. Version{Style.RESET_ALL}")
+        print("     Display the project's version number.")
+
+        print(f"\n  {Fore.GREEN}6. Width{Style.RESET_ALL}")
+        print("     Set the total width of the banner.")
+
+        print(f"\n  {Fore.GREEN}7. Alignment{Style.RESET_ALL}")
+        print("     Choose how text is positioned inside the banner:")
+        print("     - Left")
+        print("     - Center")
+        print("     - Right")
 
         print(f"\n  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
 
