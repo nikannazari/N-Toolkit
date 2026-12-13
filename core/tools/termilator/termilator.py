@@ -334,11 +334,6 @@ class Banner_Creator:
         print(f"║  {Fore.YELLOW}0.{Fore.RED} Back                                     {Fore.CYAN}║")
         print(f"╚══════════════════════════════════════════════╝{Style.RESET_ALL}")
 
-        return input(
-            f"\n{Fore.YELLOW}[{Fore.RED}?{Fore.YELLOW}] "
-            f"{Fore.GREEN}Select an option: {Style.RESET_ALL}"
-        )
-
     def banner_styles_help(self):
         print(f"\n{Fore.CYAN}{Style.BRIGHT}  BANNER STYLES HELP{Style.RESET_ALL}")
         print(f"  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
