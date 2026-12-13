@@ -430,6 +430,29 @@ class Banner_Creator:
         print("     - Right")
 
         print(f"\n  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
+        
+    def colors_help(self):
+        print(f"\n{Fore.CYAN}{Style.BRIGHT}  COLORS HELP{Style.RESET_ALL}")
+        print(f"  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
+
+        print(f"\n  {Fore.MAGENTA}Available Colors:{Style.RESET_ALL}")
+
+        print(f"\n  {Fore.RED}1. Red{Style.RESET_ALL}")
+        print(f"  {Fore.GREEN}2. Green{Style.RESET_ALL}")
+        print(f"  {Fore.BLUE}3. Blue{Style.RESET_ALL}")
+        print(f"  {Fore.YELLOW}4. Yellow{Style.RESET_ALL}")
+        print(f"  {Fore.CYAN}5. Cyan{Style.RESET_ALL}")
+        print(f"  {Fore.MAGENTA}6. Magenta{Style.RESET_ALL}")
+        print(f"  {Fore.WHITE}7. White{Style.RESET_ALL}")
+
+        print(f"\n  {Fore.MAGENTA}Custom Color:{Style.RESET_ALL}")
+        print("     You can also enter a custom HEX color code.")
+        print(f"     {Fore.YELLOW}Example: #FF5733{Style.RESET_ALL}")
+
+        print(f"\n  {Fore.MAGENTA}Color Usage:{Style.RESET_ALL}")
+        print("     Colors can be used for banner borders and text.")
+
+        print(f"\n  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
 
     def start(self):
         termilator_input = CustomInput()
