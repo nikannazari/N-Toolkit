@@ -271,7 +271,7 @@ class ASCII:
                 self.save_ascii()    
 
 
-class Banner:
+class Banner_Creator:
     def create_banner(self):
         prompt = f"{Fore.MAGENTA}Banner Title{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
         self.banner_title = input(prompt)
@@ -338,6 +338,8 @@ class Banner:
             f"\n{Fore.YELLOW}[{Fore.RED}?{Fore.YELLOW}] "
             f"{Fore.GREEN}Select an option: {Style.RESET_ALL}"
         )
+        
+    
 
     def start(self):
         termilator_input = CustomInput()
