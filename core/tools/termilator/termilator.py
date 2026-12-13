@@ -362,6 +362,43 @@ class Banner_Creator:
 
         print(f"\n  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
 
+    def border_types_help(self):
+        print(f"\n{Fore.CYAN}{Style.BRIGHT}  BORDER TYPES HELP{Style.RESET_ALL}")
+        print(f"  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
+
+        print(f"\n  {Fore.MAGENTA}Available Border Types:{Style.RESET_ALL}")
+
+        print(f"\n  {Fore.GREEN}1. Single{Style.RESET_ALL}")
+        print("     ┌──────────────────────┐")
+        print("     │      Your Text       │")
+        print("     └──────────────────────┘")
+
+        print(f"\n  {Fore.GREEN}2. Double{Style.RESET_ALL}")
+        print("     ╔══════════════════════╗")
+        print("     ║      Your Text       ║")
+        print("     ╚══════════════════════╝")
+
+        print(f"\n  {Fore.GREEN}3. Rounded{Style.RESET_ALL}")
+        print("     ╭──────────────────────╮")
+        print("     │      Your Text       │")
+        print("     ╰──────────────────────╯")
+
+        print(f"\n  {Fore.GREEN}4. Heavy{Style.RESET_ALL}")
+        print("     ┏━━━━━━━━━━━━━━━━━━━━━━┓")
+        print("     ┃      Your Text       ┃")
+        print("     ┗━━━━━━━━━━━━━━━━━━━━━━┛")
+
+        print(f"\n  {Fore.GREEN}5. ASCII{Style.RESET_ALL}")
+        print("     +----------------------+")
+        print("     |      Your Text       |")
+        print("     +----------------------+")
+
+        print(f"\n  {Fore.GREEN}6. None{Style.RESET_ALL}")
+        print("        Your Text")
+        print("     No borders are displayed.")
+
+        print(f"\n  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
+
     def start(self):
         termilator_input = CustomInput()
     
