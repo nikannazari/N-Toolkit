@@ -339,7 +339,28 @@ class Banner_Creator:
             f"{Fore.GREEN}Select an option: {Style.RESET_ALL}"
         )
         
-    
+    def banner_styles_help(self):
+        print(f"\n{Fore.CYAN}{Style.BRIGHT}  BANNER STYLES HELP{Style.RESET_ALL}")
+        print(f"  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
+
+        print(f"\n  {Fore.MAGENTA}Available Styles:{Style.RESET_ALL}")
+
+        print(f"\n  {Fore.GREEN}1. Classic{Style.RESET_ALL}")
+        print("     Traditional banner with a title and centered information.")
+
+        print(f"\n  {Fore.GREEN}2. Simple{Style.RESET_ALL}")
+        print("     Minimal design with clean borders and simple text.")
+
+        print(f"\n  {Fore.GREEN}3. Rounded{Style.RESET_ALL}")
+        print("     Modern design using rounded corners.")
+
+        print(f"\n  {Fore.GREEN}4. ASCII{Style.RESET_ALL}")
+        print("     Banner using basic ASCII characters.")
+
+        print(f"\n  {Fore.GREEN}5. Custom{Style.RESET_ALL}")
+        print("     Create a banner with your own configuration.")
+
+        print(f"\n  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
 
     def start(self):
         termilator_input = CustomInput()
