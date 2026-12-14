@@ -337,12 +337,12 @@ class Banner_Creator:
             warn("Type 5 for help")
             return
 
-        # # Custom HEX
-        # self.banner_color_hex = None
+        # Custom HEX
+        self.banner_color_hex = None
 
-        # if self.banner_color == "Custom HEX":
-        #     prompt = f"{Fore.MAGENTA}HEX Color{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
-        #     self.banner_color_hex = input(prompt)
+        if self.banner_color == "Custom HEX":
+            prompt = f"{Fore.MAGENTA}HEX Color{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+            self.banner_color_hex = input(prompt)
 
     def banner_menu(self):
         print(f"\n{Fore.CYAN}{Style.BRIGHT}╔══════════════════════════════════════════════╗")
