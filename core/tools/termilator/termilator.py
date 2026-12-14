@@ -325,17 +325,17 @@ class Banner_Creator:
             warn("Please enter Right, Left or Center")
             return
 
-        # # Color
-        # prompt = f"{Fore.MAGENTA}Banner Color{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
-        # self.banner_color = input(prompt)
+        # Color
+        prompt = f"{Fore.MAGENTA}Banner Color{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        self.banner_color = input(prompt)
 
-        # if self.banner_color not in [
-        #     "Cyan", "Green", "Red", "Yellow",
-        #     "Magenta", "Blue", "White", "Custom HEX"
-        # ]:
-        #     err("Banner color is not available")
-        #     warn("Type 5 for help")
-        #     return
+        if self.banner_color not in [
+            "Cyan", "Green", "Red", "Yellow",
+            "Magenta", "Blue", "White", "Custom HEX"
+        ]:
+            err("Banner color is not available")
+            warn("Type 5 for help")
+            return
 
         # # Custom HEX
         # self.banner_color_hex = None
