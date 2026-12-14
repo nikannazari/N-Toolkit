@@ -523,6 +523,85 @@ class Banner:
         self.width = width
         self.alignment = alignment
         self.color = color
-        
+
     def create(self):
-        pass
+        borders = {
+            "Single":  ("┌", "┐", "└", "┘", "─", "│"),
+            "Double":  ("╔", "╗", "╚", "╝", "═", "║"),
+            "Rounded": ("╭", "╮", "╰", "╯", "─", "│"),
+            "Heavy":   ("┏", "┓", "┗", "┛", "━", "┃"),
+            "ASCII":   ("+", "+", "+", "+", "-", "|"),
+            "None":    ("", "", "", "", "", "")
+        }
+
+        colors = {
+            "Cyan": Fore.CYAN,
+            "Green": Fore.GREEN,
+            "Red": Fore.RED,
+            "Yellow": Fore.YELLOW,
+            "Magenta": Fore.MAGENTA,
+            "Blue": Fore.BLUE,
+            "White": Fore.WHITE
+        }
+
+        # Select border
+        tl, tr, bl, br, horizontal, vertical = borders[self.border_type]
+
+        # Select color
+        if self.color == "Custom HEX":
+            hex_color = self.color_hex.lstrip("#")
+            r = int(hex_color[0:2], 16)
+            g = int(hex_color[2:4], 16)
+            b = int(hex_color[4:6], 16)
+            color = f"\033[38;2;{r};{g};{b}m"
+        else:
+            color = colors[self.color]
+
+        reset = Style.RESET_ALL
+
+        # Prepare content
+        content = [self.title]
+
+        if self.subtitle:
+            content.append(self.subtitle)
+
+        if self.description:
+            content.extend(self.description.splitlines())
+
+        if self.author:
+            content.append(f"Author: {self.author}")
+
+        if self.version:
+            content.append(f"Version: {self.version}")
+
+        # Calculate inner width
+        inner_width = self.width - 2 if self.border_type != "None" else self.width
+
+        # Align text
+        def align_text(text):
+            if self.alignment == "Center":
+                return text.center(inner_width)
+            elif self.alignment == "Right":
+                return text.rjust(inner_width)
+            return text.ljust(inner_width)
+
+        # Generate banner
+        lines = []
+
+        if self.border_type != "None":
+            lines.append(tl + horizontal * inner_width + tr)
+
+        for line in content:
+            if len(line) > inner_width:
+                line = line[:inner_width]
+
+            lines.append(
+                vertical + align_text(line) + vertical
+                if self.border_type != "None"
+                else align_text(line)
+            )
+
+        if self.border_type != "None":
+            lines.append(bl + horizontal * inner_width + br)
+
+        return f"{color}{'\n'.join(lines)}{reset}"
