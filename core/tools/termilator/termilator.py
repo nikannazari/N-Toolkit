@@ -343,6 +343,22 @@ class Banner_Creator:
         if self.banner_color == "Custom HEX":
             prompt = f"{Fore.MAGENTA}HEX Color{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
             self.banner_color_hex = input(prompt)
+            
+        banner = Banner(
+            title=self.banner_title,
+            subtitle=self.banner_subtitle,
+            description=self.banner_description,
+            author=self.banner_author,
+            version=self.banner_version,
+            style=self.banner_style,
+            border_type=self.banner_border,
+            width=self.banner_width,
+            alignment=self.banner_alignment,
+            color=self.banner_color,
+            color_hex=self.banner_color_hex
+        )
+
+        banner_text = banner.create()
 
     def banner_menu(self):
         print(f"\n{Fore.CYAN}{Style.BRIGHT}╔══════════════════════════════════════════════╗")
