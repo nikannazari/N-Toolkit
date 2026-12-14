@@ -500,7 +500,19 @@ class Banner_Creator:
                 
 
 class Banner:
-    def __init__(self):
+    def __init__(
+        self,
+        title,
+        subtitle,
+        description,
+        author,
+        version,
+        style,
+        border_type,
+        width,
+        alignment,
+        color
+    ):
         self.title = title
         self.subtitle = subtitle
         self.description = description
