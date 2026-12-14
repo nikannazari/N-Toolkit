@@ -511,7 +511,8 @@ class Banner:
         border_type,
         width,
         alignment,
-        color
+        color,
+        color_hex=None
     ):
         self.title = title
         self.subtitle = subtitle
@@ -523,6 +524,8 @@ class Banner:
         self.width = width
         self.alignment = alignment
         self.color = color
+        self.color_hex = color_hex
+
 
     def create(self):
         borders = {
