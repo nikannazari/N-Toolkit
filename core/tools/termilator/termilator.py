@@ -299,16 +299,16 @@ class Banner_Creator:
             warn("Type 2 to see available styles")
             return
 
-        # # Border Type
-        # prompt = f"{Fore.MAGENTA}Border Type{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
-        # self.banner_border = input(prompt)
+        # Border Type
+        prompt = f"{Fore.MAGENTA}Border Type{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        self.banner_border = input(prompt)
 
-        # if self.banner_border not in [
-        #     "Single", "Double", "Rounded", "Heavy", "ASCII", "None"
-        # ]:
-        #     err("Border type not found in available border types")
-        #     warn("Type 3 to see available border types")
-        #     return
+        if self.banner_border not in [
+            "Single", "Double", "Rounded", "Heavy", "ASCII", "None"
+        ]:
+            err("Border type not found in available border types")
+            warn("Type 3 to see available border types")
+            return
 
         # # Width
         # prompt = f"{Fore.MAGENTA}Banner Width (default: 50){Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
