@@ -528,6 +528,7 @@ class Banner:
 
 
     def create(self):
+        # Border configurations
         borders = {
             "Single":  ("┌", "┐", "└", "┘", "─", "│"),
             "Double":  ("╔", "╗", "╚", "╝", "═", "║"),
@@ -537,6 +538,7 @@ class Banner:
             "None":    ("", "", "", "", "", "")
         }
 
+        # Color configurations
         colors = {
             "Cyan": Fore.CYAN,
             "Green": Fore.GREEN,
@@ -553,14 +555,23 @@ class Banner:
         # Select color
         if self.color == "Custom HEX":
             hex_color = self.color_hex.lstrip("#")
+
             r = int(hex_color[0:2], 16)
             g = int(hex_color[2:4], 16)
             b = int(hex_color[4:6], 16)
+
             color = f"\033[38;2;{r};{g};{b}m"
         else:
             color = colors[self.color]
 
         reset = Style.RESET_ALL
+
+        # Calculate inner width
+        inner_width = (
+            self.width - 2
+            if self.border_type != "None"
+            else self.width
+        )
 
         # Prepare content
         content = [self.title]
@@ -577,10 +588,42 @@ class Banner:
         if self.version:
             content.append(f"Version: {self.version}")
 
-        # Calculate inner width
-        inner_width = self.width - 2 if self.border_type != "None" else self.width
+        # Wrap long lines
+        wrapped_content = []
 
-        # Align text
+        for line in content:
+            if not line:
+                wrapped_content.append("")
+                continue
+
+            words = line.split()
+            current_line = ""
+
+            for word in words:
+                if len(word) > inner_width:
+                    if current_line:
+                        wrapped_content.append(current_line)
+                        current_line = ""
+
+                    wrapped_content.extend(
+                        word[i:i + inner_width]
+                        for i in range(0, len(word), inner_width)
+                    )
+
+                elif not current_line:
+                    current_line = word
+
+                elif len(current_line) + len(word) + 1 <= inner_width:
+                    current_line += " " + word
+
+                else:
+                    wrapped_content.append(current_line)
+                    current_line = word
+
+            if current_line:
+                wrapped_content.append(current_line)
+
+        # Alignment
         def align_text(text):
             if self.alignment == "Center":
                 return text.center(inner_width)
@@ -591,20 +634,40 @@ class Banner:
         # Generate banner
         lines = []
 
-        if self.border_type != "None":
+        if self.style == "Classic":
             lines.append(tl + horizontal * inner_width + tr)
 
-        for line in content:
-            if len(line) > inner_width:
-                line = line[:inner_width]
+            for line in wrapped_content:
+                lines.append(vertical + align_text(line) + vertical)
 
-            lines.append(
-                vertical + align_text(line) + vertical
-                if self.border_type != "None"
-                else align_text(line)
-            )
+            lines.append(bl + horizontal * inner_width + br)
 
-        if self.border_type != "None":
+        elif self.style == "Simple":
+            for line in wrapped_content:
+                lines.append(align_text(line))
+
+        elif self.style == "Rounded":
+            lines.append("╭" + "─" * inner_width + "╮")
+
+            for line in wrapped_content:
+                lines.append("│" + align_text(line) + "│")
+
+            lines.append("╰" + "─" * inner_width + "╯")
+
+        elif self.style == "ASCII":
+            lines.append("+" + "-" * inner_width + "+")
+
+            for line in wrapped_content:
+                lines.append("|" + align_text(line) + "|")
+
+            lines.append("+" + "-" * inner_width + "+")
+
+        elif self.style == "Custom":
+            lines.append(tl + horizontal * inner_width + tr)
+
+            for line in wrapped_content:
+                lines.append(vertical + align_text(line) + vertical)
+
             lines.append(bl + horizontal * inner_width + br)
 
         return f"{color}{'\n'.join(lines)}{reset}"
