@@ -361,6 +361,28 @@ class Banner_Creator:
         banner_text = banner.create()
         
         print(banner_text)
+        
+        prompt = f"{Fore.MAGENTA}Do You Want to Save It [Yes/No]?{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        self.save_file = input(prompt)
+        
+        if self.save_file not in ["yes","no","N","Y","Yes","No","y","n"]:
+            err("Wrong input")
+            return
+        
+        if self.save_file in ["yes" , "Yes" , "Y" , "y"]:
+            prompt = f"{Fore.MAGENTA}path to save file{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+            path = input(prompt)
+            path = Path(path)
+            
+            if path.is_file():
+                err("File already exists")
+                return
+            
+            try:
+                path.write_text(banner_text, encoding="utf-8")
+                print(f"{Fore.YELLOW}[{Fore.RED}+{Fore.YELLOW}] {Fore.GREEN}File saved successfully!")
+            except OSError as e:
+                err(f"Could not save file: {e}")
 
     def banner_menu(self):
         print(f"\n{Fore.CYAN}{Style.BRIGHT}╔══════════════════════════════════════════════╗")
