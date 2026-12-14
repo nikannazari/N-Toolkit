@@ -310,20 +310,20 @@ class Banner_Creator:
             warn("Type 3 to see available border types")
             return
 
-        # # Width
-        # prompt = f"{Fore.MAGENTA}Banner Width (default: 50){Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
-        # width = input(prompt)
+        # Width
+        prompt = f"{Fore.MAGENTA}Banner Width (default: 50){Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        width = input(prompt)
 
-        # self.banner_width = int(width) if width else 50
+        self.banner_width = int(width) if width else 50
 
-        # # Alignment
-        # prompt = f"{Fore.MAGENTA}Banner Alignment{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
-        # self.banner_alignment = input(prompt)
+        # Alignment
+        prompt = f"{Fore.MAGENTA}Banner Alignment{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        self.banner_alignment = input(prompt)
 
-        # if self.banner_alignment not in ["Right", "Left", "Center"]:
-        #     err("Banner alignment is not available")
-        #     warn("Please enter Right, Left or Center")
-        #     return
+        if self.banner_alignment not in ["Right", "Left", "Center"]:
+            err("Banner alignment is not available")
+            warn("Please enter Right, Left or Center")
+            return
 
         # # Color
         # prompt = f"{Fore.MAGENTA}Banner Color{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
