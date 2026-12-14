@@ -359,6 +359,8 @@ class Banner_Creator:
         )
 
         banner_text = banner.create()
+        
+        print(banner_text)
 
     def banner_menu(self):
         print(f"\n{Fore.CYAN}{Style.BRIGHT}╔══════════════════════════════════════════════╗")
