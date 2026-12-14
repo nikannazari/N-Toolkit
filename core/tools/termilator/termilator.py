@@ -294,6 +294,7 @@ class Banner_Creator:
         if self.banner_style not in ['Classic' , 'Simple' , 'Rounded' , 'ASCII' , 'Custom']:
             err("Style not found in available styles")
             warn("Type 2 for see available styles")
+            return
             
         prompt = f"{Fore.MAGENTA}Border Type{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
         self.banner_border = input(prompt)
@@ -301,6 +302,7 @@ class Banner_Creator:
         if self.banner_border not in ['Single' , 'Double' , 'Rounded' , 'Heavy' , 'ASCII' , 'None']:
             err("Border type not found in available border types")
             warn("Type 3 for see available border types")
+            return
             
         prompt = f"{Fore.MAGENTA}Banner Width (default: 50){Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
         self.banner_width = int(input(prompt))
@@ -311,6 +313,7 @@ class Banner_Creator:
         if self.banner_aligment not in ["Right" , "Left" , "Center"]:
             err("Banner alignment is not available")
             warn("Please Enter Right , Left or Center")
+            return
             
         prompt = f"{Fore.MAGENTA}Banner Color{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
         self.banner_color = input(prompt)
@@ -318,6 +321,7 @@ class Banner_Creator:
         if self.banner_color not in ['Cyan' , 'Green' , 'Red' , 'Yellow' , 'Magenta' , 'Blue' , 'White' , 'Custom HEX']:
             err("Banner Color is not available")
             warn("Type 5 for help")
+            return
 
     def banner_menu(self):
         print(f"\n{Fore.CYAN}{Style.BRIGHT}╔══════════════════════════════════════════════╗")
