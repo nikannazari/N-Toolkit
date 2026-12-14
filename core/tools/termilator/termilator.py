@@ -497,7 +497,7 @@ class Banner_Creator:
                 
             elif command == "5":
                 self.colors_help()    
-                
+
 
 class Banner:
     def __init__(
@@ -525,7 +525,6 @@ class Banner:
         self.alignment = alignment
         self.color = color
         self.color_hex = color_hex
-
 
     def create(self):
         # Border configurations
