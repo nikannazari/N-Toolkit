@@ -497,3 +497,20 @@ class Banner_Creator:
                 
             elif command == "5":
                 self.colors_help()    
+                
+
+class Banner:
+    def __init__(self):
+        self.title = title
+        self.subtitle = subtitle
+        self.description = description
+        self.author = author
+        self.version = version
+        self.style = style
+        self.border_type = border_type
+        self.width = width
+        self.alignment = alignment
+        self.color = color
+        
+    def create(self):
+        pass
