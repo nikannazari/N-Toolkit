@@ -275,53 +275,74 @@ class Banner_Creator:
     def create_banner(self):
         prompt = f"{Fore.MAGENTA}Banner Title{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
         self.banner_title = input(prompt)
-        
+
         prompt = f"{Fore.MAGENTA}Banner Subtitle{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
         self.banner_subtitle = input(prompt)
-        
+
         prompt = f"{Fore.MAGENTA}Description (optional){Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
         self.banner_description = input(prompt)
-        
+
         prompt = f"{Fore.MAGENTA}Author (optional){Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
         self.banner_author = input(prompt)
-        
+
         prompt = f"{Fore.MAGENTA}Version (optional){Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
         self.banner_version = input(prompt)
-        
+
+        # Banner Style
         prompt = f"{Fore.MAGENTA}Banner Style{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
         self.banner_style = input(prompt)
-        
-        if self.banner_style not in ['Classic' , 'Simple' , 'Rounded' , 'ASCII' , 'Custom']:
+
+        if self.banner_style not in [
+            "Classic", "Simple", "Rounded", "ASCII", "Custom"
+        ]:
             err("Style not found in available styles")
-            warn("Type 2 for see available styles")
+            warn("Type 2 to see available styles")
             return
-            
-        prompt = f"{Fore.MAGENTA}Border Type{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
-        self.banner_border = input(prompt)
-        
-        if self.banner_border not in ['Single' , 'Double' , 'Rounded' , 'Heavy' , 'ASCII' , 'None']:
-            err("Border type not found in available border types")
-            warn("Type 3 for see available border types")
-            return
-            
-        prompt = f"{Fore.MAGENTA}Banner Width (default: 50){Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
-        self.banner_width = int(input(prompt))
-        
-        prompt = f"{Fore.MAGENTA}Banner Alignment{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
-        self.banner_aligment = input(prompt)
-        
-        if self.banner_aligment not in ["Right" , "Left" , "Center"]:
-            err("Banner alignment is not available")
-            warn("Please Enter Right , Left or Center")
-            return
-            
-        prompt = f"{Fore.MAGENTA}Banner Color{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
-        self.banner_color = input(prompt)
-        
-        if self.banner_color not in ['Cyan' , 'Green' , 'Red' , 'Yellow' , 'Magenta' , 'Blue' , 'White' , 'Custom HEX']:
-            err("Banner Color is not available")
-            warn("Type 5 for help")
-            return
+
+        # # Border Type
+        # prompt = f"{Fore.MAGENTA}Border Type{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        # self.banner_border = input(prompt)
+
+        # if self.banner_border not in [
+        #     "Single", "Double", "Rounded", "Heavy", "ASCII", "None"
+        # ]:
+        #     err("Border type not found in available border types")
+        #     warn("Type 3 to see available border types")
+        #     return
+
+        # # Width
+        # prompt = f"{Fore.MAGENTA}Banner Width (default: 50){Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        # width = input(prompt)
+
+        # self.banner_width = int(width) if width else 50
+
+        # # Alignment
+        # prompt = f"{Fore.MAGENTA}Banner Alignment{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        # self.banner_alignment = input(prompt)
+
+        # if self.banner_alignment not in ["Right", "Left", "Center"]:
+        #     err("Banner alignment is not available")
+        #     warn("Please enter Right, Left or Center")
+        #     return
+
+        # # Color
+        # prompt = f"{Fore.MAGENTA}Banner Color{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        # self.banner_color = input(prompt)
+
+        # if self.banner_color not in [
+        #     "Cyan", "Green", "Red", "Yellow",
+        #     "Magenta", "Blue", "White", "Custom HEX"
+        # ]:
+        #     err("Banner color is not available")
+        #     warn("Type 5 for help")
+        #     return
+
+        # # Custom HEX
+        # self.banner_color_hex = None
+
+        # if self.banner_color == "Custom HEX":
+        #     prompt = f"{Fore.MAGENTA}HEX Color{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        #     self.banner_color_hex = input(prompt)
 
     def banner_menu(self):
         print(f"\n{Fore.CYAN}{Style.BRIGHT}╔══════════════════════════════════════════════╗")
