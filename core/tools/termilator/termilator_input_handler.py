@@ -54,6 +54,11 @@ def execute_command(command: str , args: list):
         banner = termilator.Banner_Creator()
         
         banner.start()
+        
+    if command == "progress":
+        progress = termilator.ProgressManager()
+        
+        progress.start()
 
 def show_help():
     print(f"\n{Fore.CYAN}{Style.BRIGHT}  Terminal Toolkit Help{Style.RESET_ALL}")
