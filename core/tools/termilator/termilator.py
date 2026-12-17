@@ -921,16 +921,19 @@ class ProgressManager:
                 self.create_banner()
                 
             elif command == "2":
-                self.banner_styles_help()
+                self.progress_styles_help()
 
             elif command == "3":
-                self.border_types_help()
+                self.progress_characters_help()
                 
             elif command == "4":
-                self.text_customization_help()
+                self.progress_colors_help()
                 
             elif command == "5":
-                self.colors_help()    
+                self.progress_animation_help()    
+            
+            elif command == "6":
+                self.progress_examples()
 
 
 class ProgressBar:
