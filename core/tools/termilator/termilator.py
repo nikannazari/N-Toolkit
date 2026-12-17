@@ -778,6 +778,34 @@ class ProgressManager:
         print("     Choose your own characters and appearance.")
 
         print(f"\n  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
+        
+    def progress_characters_help(self):
+        print(f"\n{Fore.CYAN}{Style.BRIGHT}  PROGRESS BAR CHARACTERS HELP{Style.RESET_ALL}")
+        print(f"  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
+
+        print(f"\n  {Fore.MAGENTA}Filled Characters:{Style.RESET_ALL}")
+
+        print(f"  {Fore.GREEN}1. Block       █")
+        print("  2. Dark Block  ▰")
+        print("  3. Hash        #")
+        print("  4. Equal       =")
+        print("  5. Dot         ●")
+        print("  6. Star        *")
+
+        print(f"\n  {Fore.MAGENTA}Empty Characters:{Style.RESET_ALL}")
+
+        print("  1. Light Block ░")
+        print("  2. Outline     ▱")
+        print("  3. Dash        -")
+        print("  4. Dot         ○")
+        print("  5. Space       ( )")
+
+        print(f"\n  {Fore.MAGENTA}Example:{Style.RESET_ALL}")
+        print("     Filled: █")
+        print("     Empty : ░")
+        print("     Result: [██████░░░░] 60%")
+
+        print(f"\n  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
 
     def start(self):
         termilator_input = CustomInput()
