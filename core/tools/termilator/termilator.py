@@ -748,6 +748,10 @@ class ProgressManager:
         print("║                                              ║")
         print(f"║  {Fore.YELLOW}0.{Fore.RED} Back                                     {Fore.CYAN}║")
         print(f"╚══════════════════════════════════════════════╝{Style.RESET_ALL}")
+        
+    # def create_progress(self):
+    #     prompt = f"{Fore.MAGENTA}{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+    #     self.banner_title = input(prompt)
 
     def start(self):
         termilator_input = CustomInput()
@@ -793,3 +797,30 @@ class ProgressManager:
                 
             elif command == "5":
                 self.colors_help()    
+
+
+class ProgressBar:
+    def __init__(
+        self,
+        total,
+        width,
+        label,
+        fill_char,
+        empty_char,
+        color
+    ):
+        self.total = total
+        self.width = width
+        self.label = label
+        self.fill_char = fill_char
+        self.empty_char = empty_char
+        self.color = color
+
+    def create(self, current):
+        pass
+
+    def update(self, current):
+        pass
+
+    def finish(self):
+        pass
