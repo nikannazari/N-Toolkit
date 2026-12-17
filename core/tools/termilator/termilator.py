@@ -755,4 +755,46 @@ class ProgressManager:
         )
         
     def start(self):
-        
+        termilator_input = CustomInput()
+    
+        while True:
+            try:
+                prompt = f"{Fore.MAGENTA}progress{Style.RESET_ALL}{Fore.YELLOW} >>> {Style.RESET_ALL}"
+                    
+                user_input = termilator_input.get_input(prompt).strip()
+            except (EOFError, KeyboardInterrupt):
+                print(f"\n{Fore.CYAN}  Returning to Tool...{Style.RESET_ALL}\n")
+                return True
+
+            if not user_input:
+                continue
+            
+            parts = shlex.split(user_input)
+            command = parts[0].lower()
+            
+            if command in ["exit" , "quit" , "q" , "0"]:
+                print(f"\n{Fore.CYAN}  Returning to Tool...{Style.RESET_ALL}\n")
+                return True
+            
+            if command in ["help" , "?"]:
+                self.progress_menu()
+                continue
+            
+            if command == "clear":
+                os.system("clear" if os.name == "posix" else "cls")    
+                continue
+            
+            if command == "1":
+                self.create_banner()
+                
+            elif command == "2":
+                self.banner_styles_help()
+
+            elif command == "3":
+                self.border_types_help()
+                
+            elif command == "4":
+                self.text_customization_help()
+                
+            elif command == "5":
+                self.colors_help()    
