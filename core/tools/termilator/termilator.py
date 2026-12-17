@@ -857,6 +857,35 @@ class ProgressManager:
         print("     Example: 0.1s, 0.5s, 1.0s")
 
         print(f"\n  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
+        
+    def progress_examples(self):
+        print(f"\n{Fore.CYAN}{Style.BRIGHT}  PROGRESS BAR EXAMPLES{Style.RESET_ALL}")
+        print(f"  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
+
+        print(f"\n  {Fore.MAGENTA}1. Classic Progress Bar:{Style.RESET_ALL}")
+        print("     [████████████░░░░░░░░] 60%")
+
+        print(f"\n  {Fore.MAGENTA}2. Minimal Progress Bar:{Style.RESET_ALL}")
+        print("     [============--------] 60%")
+
+        print(f"\n  {Fore.MAGENTA}3. ASCII Progress Bar:{Style.RESET_ALL}")
+        print("     [######----] 60%")
+
+        print(f"\n  {Fore.MAGENTA}4. Colored Progress Bar:{Style.RESET_ALL}")
+        print(f"     {Fore.GREEN}[████████████░░░░░░░░] 60%{Style.RESET_ALL}")
+
+        print(f"\n  {Fore.MAGENTA}5. Progress With Label:{Style.RESET_ALL}")
+        print("     Downloading Files...")
+        print("     [████████████░░░░░░░░] 60%")
+
+        print(f"\n  {Fore.MAGENTA}6. Progress With Counter:{Style.RESET_ALL}")
+        print("     [████████████░░░░░░░░] 60%")
+        print("     Progress: 60/100")
+
+        print(f"\n  {Fore.MAGENTA}7. Completed Progress:{Style.RESET_ALL}")
+        print(f"     {Fore.GREEN}[████████████████████] 100%{Style.RESET_ALL}")
+
+        print(f"\n  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
 
     def start(self):
         termilator_input = CustomInput()
