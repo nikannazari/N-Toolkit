@@ -40,7 +40,8 @@ AVAILABLE_TOOLS: List[str] = [
     "pytool",
     "webkit",
     "securekit",
-    "creator"
+    "creator",
+    "termilator"
     # "ffmpeg",
     # "autogit",
     # "sysinfo",
