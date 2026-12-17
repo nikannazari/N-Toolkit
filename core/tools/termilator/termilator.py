@@ -806,6 +806,30 @@ class ProgressManager:
         print("     Result: [██████░░░░] 60%")
 
         print(f"\n  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
+        
+    def progress_colors_help(self):
+        print(f"\n{Fore.CYAN}{Style.BRIGHT}  PROGRESS BAR COLORS HELP{Style.RESET_ALL}")
+        print(f"  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
+
+        print(f"\n  {Fore.MAGENTA}Available Colors:{Style.RESET_ALL}")
+
+        print(f"\n  {Fore.RED}1. Red")
+        print(f"  {Fore.GREEN}2. Green")
+        print(f"  {Fore.BLUE}3. Blue")
+        print(f"  {Fore.YELLOW}4. Yellow")
+        print(f"  {Fore.CYAN}5. Cyan")
+        print(f"  {Fore.MAGENTA}6. Magenta")
+        print(f"  {Fore.WHITE}7. White")
+
+        print(f"\n  {Fore.MAGENTA}Custom Color:{Style.RESET_ALL}")
+        print("     You can also use a custom HEX color.")
+        print(f"     {Fore.YELLOW}Example: #FF5733{Style.RESET_ALL}")
+
+        print(f"\n  {Fore.MAGENTA}Color Usage:{Style.RESET_ALL}")
+        print("     Change the appearance of the filled progress bar.")
+        print("     The empty section can use a different color.")
+
+        print(f"\n  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
 
     def start(self):
         termilator_input = CustomInput()
