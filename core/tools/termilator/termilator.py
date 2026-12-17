@@ -830,6 +830,33 @@ class ProgressManager:
         print("     The empty section can use a different color.")
 
         print(f"\n  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
+        
+    def progress_animation_help(self):
+        print(f"\n{Fore.CYAN}{Style.BRIGHT}  PROGRESS BAR ANIMATION HELP{Style.RESET_ALL}")
+        print(f"  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
+
+        print(f"\n  {Fore.MAGENTA}Available Animation Types:{Style.RESET_ALL}")
+
+        print(f"\n  {Fore.GREEN}1. Static{Style.RESET_ALL}")
+        print("     Displays a progress bar without animation.")
+        print("     [████████░░░░] 60%")
+
+        print(f"\n  {Fore.GREEN}2. Dynamic{Style.RESET_ALL}")
+        print("     Updates the progress bar as the task progresses.")
+
+        print(f"\n  {Fore.GREEN}3. Loading Animation{Style.RESET_ALL}")
+        print("     Displays an animated loading indicator.")
+        print("     [    ]")
+        print("     [=   ]")
+        print("     [==  ]")
+        print("     [=== ]")
+        print("     [====]")
+
+        print(f"\n  {Fore.MAGENTA}Animation Speed:{Style.RESET_ALL}")
+        print("     Control how quickly the animation updates.")
+        print("     Example: 0.1s, 0.5s, 1.0s")
+
+        print(f"\n  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
 
     def start(self):
         termilator_input = CustomInput()
