@@ -752,6 +752,32 @@ class ProgressManager:
     # def create_progress(self):
     #     prompt = f"{Fore.MAGENTA}{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
     #     self.banner_title = input(prompt)
+    
+    def progress_styles_help(self):
+        print(f"\n{Fore.CYAN}{Style.BRIGHT}  PROGRESS BAR STYLES HELP{Style.RESET_ALL}")
+        print(f"  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
+
+        print(f"\n  {Fore.MAGENTA}Available Styles:{Style.RESET_ALL}")
+
+        print(f"\n  {Fore.GREEN}1. Classic{Style.RESET_ALL}")
+        print("     [████████████░░░░░░░░] 60%")
+
+        print(f"\n  {Fore.GREEN}2. Blocks{Style.RESET_ALL}")
+        print("     ▰▰▰▰▰▰▱▱▱▱ 60%")
+
+        print(f"\n  {Fore.GREEN}3. Minimal{Style.RESET_ALL}")
+        print("     [============--------] 60%")
+
+        print(f"\n  {Fore.GREEN}4. Dots{Style.RESET_ALL}")
+        print("     ●●●●●●○○○○ 60%")
+
+        print(f"\n  {Fore.GREEN}5. ASCII{Style.RESET_ALL}")
+        print("     [######----] 60%")
+
+        print(f"\n  {Fore.GREEN}6. Custom{Style.RESET_ALL}")
+        print("     Choose your own characters and appearance.")
+
+        print(f"\n  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
 
     def start(self):
         termilator_input = CustomInput()
