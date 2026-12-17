@@ -741,19 +741,14 @@ class ProgressManager:
         print("║                                              ║")
         print(f"║  {Fore.YELLOW}1.{Fore.GREEN} Create Progress Bar                      {Fore.CYAN}║")
         print(f"║  {Fore.YELLOW}2.{Fore.GREEN} Progress Bar Styles Help                 {Fore.CYAN}║")
-        print(f"║  {Fore.YELLOW}3.{Fore.GREEN} Characters Help                           {Fore.CYAN}║")
-        print(f"║  {Fore.YELLOW}4.{Fore.GREEN} Colors Help                               {Fore.CYAN}║")
-        print(f"║  {Fore.YELLOW}5.{Fore.GREEN} Animation Help                            {Fore.CYAN}║")
-        print(f"║  {Fore.YELLOW}6.{Fore.GREEN} Progress Bar Examples                     {Fore.CYAN}║")
+        print(f"║  {Fore.YELLOW}3.{Fore.GREEN} Characters Help                          {Fore.CYAN}║")
+        print(f"║  {Fore.YELLOW}4.{Fore.GREEN} Colors Help                              {Fore.CYAN}║")
+        print(f"║  {Fore.YELLOW}5.{Fore.GREEN} Animation Help                           {Fore.CYAN}║")
+        print(f"║  {Fore.YELLOW}6.{Fore.GREEN} Progress Bar Examples                    {Fore.CYAN}║")
         print("║                                              ║")
         print(f"║  {Fore.YELLOW}0.{Fore.RED} Back                                     {Fore.CYAN}║")
         print(f"╚══════════════════════════════════════════════╝{Style.RESET_ALL}")
 
-        return input(
-            f"\n{Fore.YELLOW}[{Fore.RED}?{Fore.YELLOW}] "
-            f"{Fore.GREEN}Select an option: {Style.RESET_ALL}"
-        )
-        
     def start(self):
         termilator_input = CustomInput()
     
