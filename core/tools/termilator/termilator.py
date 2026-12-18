@@ -750,8 +750,11 @@ class ProgressManager:
         print(f"╚══════════════════════════════════════════════╝{Style.RESET_ALL}")
         
     def create_progress(self):
-        # prompt = f"{Fore.MAGENTA}{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
-        # self.banner_title = input(prompt)
+        prompt = f"{Fore.MAGENTA}total{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        self.total = input(prompt)
+        
+        prompt = f"{Fore.MAGENTA}width{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        self.width = input(prompt)
     
     def progress_styles_help(self):
         print(f"\n{Fore.CYAN}{Style.BRIGHT}  PROGRESS BAR STYLES HELP{Style.RESET_ALL}")
