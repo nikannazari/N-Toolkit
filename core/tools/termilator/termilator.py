@@ -761,6 +761,12 @@ class ProgressManager:
         
         prompt = f"{Fore.MAGENTA}fill_char{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
         self.fill_char = input(prompt)
+        
+        prompt = f"{Fore.MAGENTA}empty_char{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        self.empty_char = input(prompt)
+                
+        prompt = f"{Fore.MAGENTA}color{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        self.color = input(prompt)
     
     def progress_styles_help(self):
         print(f"\n{Fore.CYAN}{Style.BRIGHT}  PROGRESS BAR STYLES HELP{Style.RESET_ALL}")
