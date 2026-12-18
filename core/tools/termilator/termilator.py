@@ -775,8 +775,17 @@ class ProgressManager:
         self.show_counter = input(prompt)
 
         progress = ProgressBar(
-            
+            self.total,
+            self.width,
+            self.label,
+            self.fill_char,
+            self.empty_char,
+            self.color,
+            self.show_percentage,
+            self.show_counter
         )
+        
+        progress.create()
         
     def progress_styles_help(self):
         print(f"\n{Fore.CYAN}{Style.BRIGHT}  PROGRESS BAR STYLES HELP{Style.RESET_ALL}")
