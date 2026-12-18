@@ -1008,6 +1008,8 @@ class ProgressBar:
             "White": Fore.WHITE
         }
 
+        self.started = False
+
     def create(self, current=0):
         self.current = current
 
@@ -1020,11 +1022,6 @@ class ProgressBar:
 
         color = self.colors[self.color]
 
-        lines = []
-
-        if self.label:
-            lines.append(self.label)
-
         progress_line = f"[{color}{bar}{Style.RESET_ALL}]"
 
         if self.show_percentage:
@@ -1032,6 +1029,11 @@ class ProgressBar:
 
         if self.show_counter:
             progress_line += f" ({current}/{self.total})"
+
+        lines = []
+
+        if self.label:
+            lines.append(self.label)
 
         lines.append(progress_line)
 
@@ -1041,11 +1043,21 @@ class ProgressBar:
         self.current = current
 
         output = self.create(current)
+        lines = output.splitlines()
 
-        # Update the same terminal line
-        sys.stdout.write(f"\r{output}")
+        if not self.started:
+            sys.stdout.write(output)
+            sys.stdout.flush()
+            self.started = True
+            return
+
+        # Move cursor to the progress line
+        if self.label:
+            sys.stdout.write("\033[1A")
+
+        # Clear the progress line
+        sys.stdout.write("\r\033[2K")
+
+        # Write updated progress
+        sys.stdout.write(lines[-1])
         sys.stdout.flush()
-
-
-    def finish(self):
-        pass
