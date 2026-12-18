@@ -1040,26 +1040,16 @@ class ProgressBar:
         return "\n".join(lines)
 
     def update(self, current):
-        self.current = current
-
         output = self.create(current)
         lines = output.splitlines()
 
         if not self.started:
             sys.stdout.write(output)
-            sys.stdout.flush()
             self.started = True
-            return
+        else:
+            sys.stdout.write("\r\033[2K")
+            sys.stdout.write(lines[-1])
 
-        # Move cursor to the progress line
-        if self.label:
-            sys.stdout.write("\033[1A")
-
-        # Clear the progress line
-        sys.stdout.write("\r\033[2K")
-
-        # Write updated progress
-        sys.stdout.write(lines[-1])
         sys.stdout.flush()
 
     def finish(self):
