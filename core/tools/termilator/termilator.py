@@ -991,7 +991,50 @@ class ProgressBar:
         self.show_percentage = show_percentage
         self.show_counter = show_counter
 
-        self.current = 0
+    def create(self, current=0):
+        # Calculate percentage
+        percentage = (current / self.total) * 100
+
+        # Calculate filled and empty characters
+        filled = int((current / self.total) * self.width)
+        empty = self.width - filled
+
+        # Create progress bar
+        bar = (
+            self.fill_char * filled
+            + self.empty_char * empty
+        )
+
+        # Color configurations
+        colors = {
+            "Red": Fore.RED,
+            "Green": Fore.GREEN,
+            "Blue": Fore.BLUE,
+            "Yellow": Fore.YELLOW,
+            "Cyan": Fore.CYAN,
+            "Magenta": Fore.MAGENTA,
+            "White": Fore.WHITE
+        }
+
+        color = colors[self.color]
+
+        # Build output
+        lines = []
+
+        if self.label:
+            lines.append(self.label)
+
+        progress_line = f"[{color}{bar}{Style.RESET_ALL}]"
+
+        if self.show_percentage:
+            progress_line += f" {percentage:.1f}%"
+
+        lines.append(progress_line)
+
+        if self.show_counter:
+            lines.append(f"Progress: {current}/{self.total}")
+
+        return "\n".join(lines)
 
     def create(self, current):
         pass
