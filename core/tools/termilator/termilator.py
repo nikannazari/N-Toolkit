@@ -3,6 +3,8 @@ termilator.py - Core logic of Termilator
 """
 
 import os
+import sys
+import time
 import shlex
 import pyfiglet
 import random
@@ -775,17 +777,21 @@ class ProgressManager:
         self.show_counter = input(prompt).strip().lower() in ["yes", "y"]
 
         progress = ProgressBar(
-            self.total,
-            self.width,
-            self.label,
-            self.fill_char,
-            self.empty_char,
-            self.color,
-            self.show_percentage,
-            self.show_counter
+            total=100,
+            width=30,
+            label="Downloading Files",
+            fill_char="█",
+            empty_char="░",
+            color="Green",
+            show_percentage=True,
+            show_counter=True
         )
-        
-        progress.create()
+
+        for i in range(101):
+            progress.update(i)
+            time.sleep(0.05)
+
+        print()
         
     def progress_styles_help(self):
         print(f"\n{Fore.CYAN}{Style.BRIGHT}  PROGRESS BAR STYLES HELP{Style.RESET_ALL}")
@@ -952,7 +958,7 @@ class ProgressManager:
                 continue
             
             if command == "1":
-                self.create_banner()
+                self.create_progress()
                 
             elif command == "2":
                 self.progress_styles_help()
@@ -990,23 +996,9 @@ class ProgressBar:
         self.color = color
         self.show_percentage = show_percentage
         self.show_counter = show_counter
+        self.current = 0
 
-    def create(self, current=0):
-        # Calculate percentage
-        percentage = (current / self.total) * 100
-
-        # Calculate filled and empty characters
-        filled = int((current / self.total) * self.width)
-        empty = self.width - filled
-
-        # Create progress bar
-        bar = (
-            self.fill_char * filled
-            + self.empty_char * empty
-        )
-
-        # Color configurations
-        colors = {
+        self.colors = {
             "Red": Fore.RED,
             "Green": Fore.GREEN,
             "Blue": Fore.BLUE,
@@ -1016,9 +1008,18 @@ class ProgressBar:
             "White": Fore.WHITE
         }
 
-        color = colors[self.color]
+    def create(self, current=0):
+        self.current = current
 
-        # Build output
+        percentage = (current / self.total) * 100
+
+        filled = int((current / self.total) * self.width)
+        empty = self.width - filled
+
+        bar = self.fill_char * filled + self.empty_char * empty
+
+        color = self.colors[self.color]
+
         lines = []
 
         if self.label:
@@ -1029,18 +1030,22 @@ class ProgressBar:
         if self.show_percentage:
             progress_line += f" {percentage:.1f}%"
 
-        lines.append(progress_line)
-
         if self.show_counter:
-            lines.append(f"Progress: {current}/{self.total}")
+            progress_line += f" ({current}/{self.total})"
+
+        lines.append(progress_line)
 
         return "\n".join(lines)
 
-    def create(self, current):
-        pass
-
     def update(self, current):
-        pass
+        self.current = current
+
+        output = self.create(current)
+
+        # Update the same terminal line
+        sys.stdout.write(f"\r{output}")
+        sys.stdout.flush()
+
 
     def finish(self):
         pass
