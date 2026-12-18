@@ -777,14 +777,14 @@ class ProgressManager:
         self.show_counter = input(prompt).strip().lower() in ["yes", "y"]
 
         progress = ProgressBar(
-            total=100,
-            width=30,
-            label="Downloading Files",
-            fill_char="█",
-            empty_char="░",
-            color="Green",
-            show_percentage=True,
-            show_counter=True
+            total=self.total,
+            width=self.width,
+            label=self.label,
+            fill_char=self.fill_char,
+            empty_char=self.empty_char,
+            color=self.color,
+            show_percentage=self.show_percentage,
+            show_counter=self.show_counter
         )
 
         for i in range(101):
