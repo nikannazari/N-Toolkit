@@ -791,7 +791,7 @@ class ProgressManager:
             progress.update(i)
             time.sleep(0.05)
 
-        print()
+        progress.finish()
         
     def progress_styles_help(self):
         print(f"\n{Fore.CYAN}{Style.BRIGHT}  PROGRESS BAR STYLES HELP{Style.RESET_ALL}")
@@ -1061,3 +1061,7 @@ class ProgressBar:
         # Write updated progress
         sys.stdout.write(lines[-1])
         sys.stdout.flush()
+
+    def finish(self):
+        self.update(self.total)
+        print()
