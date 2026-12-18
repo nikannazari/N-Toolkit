@@ -773,7 +773,11 @@ class ProgressManager:
                 
         prompt = f"{Fore.MAGENTA}show counter{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
         self.show_counter = input(prompt)
-    
+
+        progress = ProgressBar(
+            
+        )
+        
     def progress_styles_help(self):
         print(f"\n{Fore.CYAN}{Style.BRIGHT}  PROGRESS BAR STYLES HELP{Style.RESET_ALL}")
         print(f"  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
@@ -965,7 +969,9 @@ class ProgressBar:
         label,
         fill_char,
         empty_char,
-        color
+        color,
+        show_percentage,
+        show_counter
     ):
         self.total = total
         self.width = width
@@ -973,6 +979,10 @@ class ProgressBar:
         self.fill_char = fill_char
         self.empty_char = empty_char
         self.color = color
+        self.show_percentage = show_percentage
+        self.show_counter = show_counter
+
+        self.current = 0
 
     def create(self, current):
         pass
