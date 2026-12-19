@@ -1146,6 +1146,40 @@ class Spinner:
     ╚══════════════════════════════════════════════════════╝
     {Style.RESET_ALL}""")
 
+    def spinner_speed_help(self):
+        print(f"""
+    {Fore.CYAN}╔══════════════════════════════════════════════════════╗
+    ║               SPINNER ANIMATION SPEED HELP           ║
+    ╠══════════════════════════════════════════════════════╣
+    ║                                                      ║
+    ║  {Fore.YELLOW}1. Very Slow{Fore.CYAN}                                          ║
+    ║     Interval: {Fore.GREEN}0.50 seconds{Fore.CYAN}                            ║
+    ║     A slow and relaxed animation.                    ║
+    ║                                                      ║
+    ║  {Fore.YELLOW}2. Slow{Fore.CYAN}                                               ║
+    ║     Interval: {Fore.GREEN}0.30 seconds{Fore.CYAN}                            ║
+    ║     A gentle animation speed.                        ║
+    ║                                                      ║
+    ║  {Fore.YELLOW}3. Normal{Fore.CYAN}                                             ║
+    ║     Interval: {Fore.GREEN}0.10 seconds{Fore.CYAN}                            ║
+    ║     A balanced and smooth animation.                 ║
+    ║                                                      ║
+    ║  {Fore.YELLOW}4. Fast{Fore.CYAN}                                               ║
+    ║     Interval: {Fore.GREEN}0.05 seconds{Fore.CYAN}                            ║
+    ║     A quick and responsive animation.                ║
+    ║                                                      ║
+    ║  {Fore.YELLOW}5. Very Fast{Fore.CYAN}                                          ║
+    ║     Interval: {Fore.GREEN}0.02 seconds{Fore.CYAN}                            ║
+    ║     A very rapid animation.                          ║
+    ║                                                      ║
+    ║  {Fore.YELLOW}6. Custom{Fore.CYAN}                                              ║
+    ║     Enter your own interval in seconds.              ║
+    ║     Example: {Fore.GREEN}0.15{Fore.CYAN}                                     ║
+    ║                                                      ║
+    ║  {Fore.RED}0. Back{Fore.CYAN}                                                ║
+    ╚══════════════════════════════════════════════════════╝
+    {Style.RESET_ALL}""")
+
     def start(self):
         termilator_input = CustomInput()
     
