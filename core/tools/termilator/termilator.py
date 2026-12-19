@@ -1180,6 +1180,58 @@ class Spinner:
     ╚══════════════════════════════════════════════════════╝
     {Style.RESET_ALL}""")
 
+    def spinner_examples(self):
+        print(f"""
+    {Fore.CYAN}╔══════════════════════════════════════════════════════╗
+    ║                   SPINNER EXAMPLES                   ║
+    ╠══════════════════════════════════════════════════════╣
+    ║                                                      ║
+    ║  {Fore.YELLOW}1. Classic Spinner{Fore.CYAN}                                    ║
+    ║     Style: {Fore.GREEN}Classic{Fore.CYAN}                                     ║
+    ║     Color: {Fore.GREEN}Green{Fore.CYAN}                                       ║
+    ║     Speed: {Fore.GREEN}0.10 seconds{Fore.CYAN}                               ║
+    ║     Example: {Fore.GREEN}| Loading...{Fore.CYAN}                                ║
+    ║                                                      ║
+    ║  {Fore.YELLOW}2. Dots Spinner{Fore.CYAN}                                       ║
+    ║     Style: {Fore.GREEN}Dots{Fore.CYAN}                                        ║
+    ║     Color: {Fore.CYAN}Cyan{Fore.CYAN}                                         ║
+    ║     Speed: {Fore.GREEN}0.20 seconds{Fore.CYAN}                               ║
+    ║     Example: {Fore.GREEN}... Connecting to server{Fore.CYAN}                  ║
+    ║                                                      ║
+    ║  {Fore.YELLOW}3. Braille Spinner{Fore.CYAN}                                    ║
+    ║     Style: {Fore.GREEN}Braille{Fore.CYAN}                                     ║
+    ║     Color: {Fore.MAGENTA}Magenta{Fore.CYAN}                                     ║
+    ║     Speed: {Fore.GREEN}0.05 seconds{Fore.CYAN}                               ║
+    ║     Example: {Fore.GREEN}⠋ Processing data...{Fore.CYAN}                      ║
+    ║                                                      ║
+    ║  {Fore.YELLOW}4. Circle Spinner{Fore.CYAN}                                     ║
+    ║     Style: {Fore.GREEN}Circle{Fore.CYAN}                                      ║
+    ║     Color: {Fore.BLUE}Blue{Fore.CYAN}                                        ║
+    ║     Speed: {Fore.GREEN}0.10 seconds{Fore.CYAN}                               ║
+    ║     Example: {Fore.GREEN}◐ Installing packages...{Fore.CYAN}                  ║
+    ║                                                      ║
+    ║  {Fore.YELLOW}5. Blocks Spinner{Fore.CYAN}                                     ║
+    ║     Style: {Fore.GREEN}Blocks{Fore.CYAN}                                      ║
+    ║     Color: {Fore.YELLOW}Yellow{Fore.CYAN}                                      ║
+    ║     Speed: {Fore.GREEN}0.15 seconds{Fore.CYAN}                               ║
+    ║     Example: {Fore.GREEN}▖ Downloading files...{Fore.CYAN}                   ║
+    ║                                                      ║
+    ║  {Fore.YELLOW}6. Arrows Spinner{Fore.CYAN}                                     ║
+    ║     Style: {Fore.GREEN}Arrows{Fore.CYAN}                                      ║
+    ║     Color: {Fore.RED}Red{Fore.CYAN}                                         ║
+    ║     Speed: {Fore.GREEN}0.08 seconds{Fore.CYAN}                               ║
+    ║     Example: {Fore.GREEN}↗ Updating system...{Fore.CYAN}                      ║
+    ║                                                      ║
+    ║  {Fore.YELLOW}7. Custom Spinner{Fore.CYAN}                                     ║
+    ║     Style: {Fore.GREEN}Custom{Fore.CYAN}                                      ║
+    ║     Color: {Fore.GREEN}Custom HEX{Fore.CYAN}                                  ║
+    ║     Speed: {Fore.GREEN}0.12 seconds{Fore.CYAN}                               ║
+    ║     Example: {Fore.GREEN}★ ☆ Updating application...{Fore.CYAN}               ║
+    ║                                                      ║
+    ║  {Fore.RED}0. Back{Fore.CYAN}                                                ║
+    ╚══════════════════════════════════════════════════════╝
+    {Style.RESET_ALL}""")
+
     def start(self):
         termilator_input = CustomInput()
     
@@ -1214,13 +1266,13 @@ class Spinner:
                 self.create_progress()
                 
             elif command == "2":
-                self.progress_styles_help()
+                self.spinner_styles_help()
 
             elif command == "3":
-                self.progress_characters_help()
+                self.spinner_colors_help()
                 
             elif command == "4":
-                self.progress_colors_help()
+                self.spinner_speed_help()
                 
             elif command == "5":
                 self.progress_animation_help()    
