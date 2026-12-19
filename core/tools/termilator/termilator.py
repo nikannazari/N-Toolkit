@@ -1074,9 +1074,44 @@ class Spinner:
     ╚══════════════════════════════════════════════╝{Style.RESET_ALL}
     """)
 
-        prompt = f"{Fore.MAGENTA}Select an option{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
-        return input(prompt)
-    
+    def spinner_styles_help(self):
+        print(f"""
+    {Fore.CYAN}╔══════════════════════════════════════════════════════╗
+    ║                  SPINNER STYLES HELP                 ║
+    ╠══════════════════════════════════════════════════════╣
+    ║                                                      ║
+    ║  {Fore.YELLOW}1. Classic{Fore.CYAN}                                            ║
+    ║     Frames: {Fore.GREEN}| / - \\{Fore.CYAN}                                      ║
+    ║     A simple and familiar rotating line animation.   ║
+    ║                                                      ║
+    ║  {Fore.YELLOW}2. Dots{Fore.CYAN}                                               ║
+    ║     Frames: {Fore.GREEN}. .. ...{Fore.CYAN}                                     ║
+    ║     Animated dots that appear one after another.     ║
+    ║                                                      ║
+    ║  {Fore.YELLOW}3. Braille{Fore.CYAN}                                             ║
+    ║     Frames: {Fore.GREEN}⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏{Fore.CYAN}                  ║
+    ║     Smooth rotating animation using Braille symbols.║
+    ║                                                      ║
+    ║  {Fore.YELLOW}4. Circle{Fore.CYAN}                                              ║
+    ║     Frames: {Fore.GREEN}◐ ◓ ◑ ◒{Fore.CYAN}                                    ║
+    ║     A rotating circle animation.                    ║
+    ║                                                      ║
+    ║  {Fore.YELLOW}5. Blocks{Fore.CYAN}                                              ║
+    ║     Frames: {Fore.GREEN}▖ ▘ ▝ ▗{Fore.CYAN}                                    ║
+    ║     A geometric animation using block characters.   ║
+    ║                                                      ║
+    ║  {Fore.YELLOW}6. Arrows{Fore.CYAN}                                              ║
+    ║     Frames: {Fore.GREEN}← ↖ ↑ ↗ → ↘ ↓ ↙{Fore.CYAN}                            ║
+    ║     A rotating arrow animation.                     ║
+    ║                                                      ║
+    ║  {Fore.YELLOW}7. Custom{Fore.CYAN}                                              ║
+    ║     Frames: User-defined characters.                ║
+    ║     Create your own spinner animation.              ║
+    ║                                                      ║
+    ║  {Fore.RED}0. Back{Fore.CYAN}                                                ║
+    ╚══════════════════════════════════════════════════════╝
+    {Style.RESET_ALL}""")
+
     def start(self):
         termilator_input = CustomInput()
     
@@ -1100,7 +1135,7 @@ class Spinner:
                 return True
             
             if command in ["help" , "?"]:
-                self.progress_menu()
+                self.spinner_menu()
                 continue
             
             if command == "clear":
