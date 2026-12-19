@@ -1055,3 +1055,72 @@ class ProgressBar:
     def finish(self):
         self.update(self.total)
         print()
+
+
+class Spinner:
+    def spinner_menu(self):
+        print(f"""
+    {Fore.CYAN}╔══════════════════════════════════════════════╗
+    ║{Fore.YELLOW}                    SPINNER                   {Fore.CYAN}║
+    ╠══════════════════════════════════════════════╣
+    ║                                              ║
+    ║  {Fore.GREEN}1.{Style.RESET_ALL} Create Spinner                           {Fore.CYAN}║
+    ║  {Fore.GREEN}2.{Style.RESET_ALL} Spinner Styles Help                     {Fore.CYAN}║
+    ║  {Fore.GREEN}3.{Style.RESET_ALL} Colors Help                              {Fore.CYAN}║
+    ║  {Fore.GREEN}4.{Style.RESET_ALL} Animation Speed Help                     {Fore.CYAN}║
+    ║  {Fore.GREEN}5.{Style.RESET_ALL} Spinner Examples                         {Fore.CYAN}║
+    ║                                              ║
+    ║  {Fore.RED}0.{Style.RESET_ALL} Back                                     {Fore.CYAN}║
+    ╚══════════════════════════════════════════════╝{Style.RESET_ALL}
+    """)
+
+        prompt = f"{Fore.MAGENTA}Select an option{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        return input(prompt)
+    
+    # def start(self):
+    #     termilator_input = CustomInput()
+    
+    #     while True:
+    #         try:
+    #             prompt = f"{Fore.MAGENTA}spinner{Style.RESET_ALL}{Fore.YELLOW} >>> {Style.RESET_ALL}"
+                    
+    #             user_input = termilator_input.get_input(prompt).strip()
+    #         except (EOFError, KeyboardInterrupt):
+    #             print(f"\n{Fore.CYAN}  Returning to Tool...{Style.RESET_ALL}\n")
+    #             return True
+
+    #         if not user_input:
+    #             continue
+            
+    #         parts = shlex.split(user_input)
+    #         command = parts[0].lower()
+            
+    #         if command in ["exit" , "quit" , "q" , "0"]:
+    #             print(f"\n{Fore.CYAN}  Returning to Tool...{Style.RESET_ALL}\n")
+    #             return True
+            
+    #         if command in ["help" , "?"]:
+    #             self.progress_menu()
+    #             continue
+            
+    #         if command == "clear":
+    #             os.system("clear" if os.name == "posix" else "cls")    
+    #             continue
+            
+    #         if command == "1":
+    #             self.create_progress()
+                
+    #         elif command == "2":
+    #             self.progress_styles_help()
+
+    #         elif command == "3":
+    #             self.progress_characters_help()
+                
+    #         elif command == "4":
+    #             self.progress_colors_help()
+                
+    #         elif command == "5":
+    #             self.progress_animation_help()    
+            
+    #         elif command == "6":
+    #             self.progress_examples()
