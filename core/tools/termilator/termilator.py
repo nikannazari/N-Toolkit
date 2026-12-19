@@ -1275,7 +1275,4 @@ class Spinner:
                 self.spinner_speed_help()
                 
             elif command == "5":
-                self.progress_animation_help()    
-            
-            elif command == "6":
-                self.progress_examples()
+                self.spinner_examples()    
