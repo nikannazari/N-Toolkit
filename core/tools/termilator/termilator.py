@@ -1118,31 +1118,31 @@ class Spinner:
     ║                   SPINNER COLORS HELP                ║
     ╠══════════════════════════════════════════════════════╣
     ║                                                      ║
-    ║  {Fore.RED}1. Red{Fore.CYAN}                                                ║
-    ║     Color: {Fore.RED}● Red{Fore.CYAN}                                       ║
+    ║  {Fore.RED}1. Red{Fore.CYAN}                                              ║
+    ║     Color: {Fore.RED}● Red{Fore.CYAN}                                     ║
     ║                                                      ║
-    ║  {Fore.GREEN}2. Green{Fore.CYAN}                                              ║
-    ║     Color: {Fore.GREEN}● Green{Fore.CYAN}                                     ║
+    ║  {Fore.GREEN}2. Green{Fore.CYAN}                                            ║
+    ║     Color: {Fore.GREEN}● Green{Fore.CYAN}                                   ║
     ║                                                      ║
-    ║  {Fore.BLUE}3. Blue{Fore.CYAN}                                               ║
-    ║     Color: {Fore.BLUE}● Blue{Fore.CYAN}                                      ║
+    ║  {Fore.BLUE}3. Blue{Fore.CYAN}                                             ║
+    ║     Color: {Fore.BLUE}● Blue{Fore.CYAN}                                    ║
     ║                                                      ║
-    ║  {Fore.YELLOW}4. Yellow{Fore.CYAN}                                             ║
-    ║     Color: {Fore.YELLOW}● Yellow{Fore.CYAN}                                    ║
+    ║  {Fore.YELLOW}4. Yellow{Fore.CYAN}                                           ║
+    ║     Color: {Fore.YELLOW}● Yellow{Fore.CYAN}                                  ║
     ║                                                      ║
-    ║  {Fore.MAGENTA}5. Magenta{Fore.CYAN}                                            ║
-    ║     Color: {Fore.MAGENTA}● Magenta{Fore.CYAN}                                   ║
+    ║  {Fore.MAGENTA}5. Magenta{Fore.CYAN}                                          ║
+    ║     Color: {Fore.MAGENTA}● Magenta{Fore.CYAN}                                 ║
     ║                                                      ║
-    ║  {Fore.CYAN}6. Cyan{Fore.CYAN}                                                ║
-    ║     Color: {Fore.CYAN}● Cyan{Fore.CYAN}                                       ║
+    ║  {Fore.CYAN}6. Cyan{Fore.CYAN}                                             ║
+    ║     Color: {Fore.CYAN}● Cyan{Fore.CYAN}                                    ║
     ║                                                      ║
-    ║  {Fore.WHITE}7. White{Fore.CYAN}                                               ║
-    ║     Color: {Fore.WHITE}● White{Fore.CYAN}                                      ║
+    ║  {Fore.WHITE}7. White{Fore.CYAN}                                            ║
+    ║     Color: {Fore.WHITE}● White{Fore.CYAN}                                   ║
     ║                                                      ║
-    ║  {Fore.YELLOW}8. Custom HEX{Fore.CYAN}                                         ║
+    ║  {Fore.YELLOW}8. Custom HEX{Fore.CYAN}                                       ║
     ║     Enter a custom HEX color (e.g. #FF5733).         ║
     ║                                                      ║
-    ║  {Fore.RED}0. Back{Fore.CYAN}                                                ║
+    ║  {Fore.RED}0. Back{Fore.CYAN}                                             ║
     ╚══════════════════════════════════════════════════════╝
     {Style.RESET_ALL}""")
 
