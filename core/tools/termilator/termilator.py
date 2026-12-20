@@ -1057,7 +1057,7 @@ class ProgressBar:
         print()
 
 
-class Spinner:
+class SpinnerManager:
     def spinner_menu(self):
         print(f"""
     {Fore.CYAN}╔══════════════════════════════════════════════╗

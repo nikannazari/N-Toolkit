@@ -61,7 +61,7 @@ def execute_command(command: str , args: list):
         progress.start()
         
     if command == "spinner":
-        spinner = termilator.Spinner()
+        spinner = termilator.SpinnerManager()
         
         spinner.start()
 
