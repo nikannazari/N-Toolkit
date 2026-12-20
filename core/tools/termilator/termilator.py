@@ -1325,9 +1325,7 @@ class SpinnerManager:
             self.color = self.hex_to_ansi(self.color_hex)
         
         self.color = self.colors[self.color_id]
-        
-        print(self.color)        
-        
+                
         
     def hex_to_ansi(self, hex_color):
         hex_color = hex_color.lstrip("#")
