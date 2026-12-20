@@ -1299,35 +1299,55 @@ class SpinnerManager:
 
         else:
             self.frames = self.styles[self.style]
+            
+        self.get_color()
 
+    def get_color(self):
         self.spinner_colors_help()
-        prompt = f"{Fore.MAGENTA}Colors [1 to 8]{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
-        try: 
-            self.color_id = int(input(prompt))     
-        
-        except:
-           err("Wrong input")
-           warn("You must enter a number from 1 to 8")
-           return
-       
-        if not self.color_id in range(1,9):
+
+        prompt = (
+            f"{Fore.MAGENTA}Colors [1 to 8]"
+            f"{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        )
+
+        try:
+            self.color_id = int(input(prompt))
+
+        except ValueError:
             err("Wrong input")
             warn("You must enter a number from 1 to 8")
             return
-        
-        if self.color_id == 8:
-            prompt = f"{Fore.MAGENTA}Custom Hex Color:{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
-            self.color_hex = input(prompt)
 
-            if not len(self.color_hex) in [6 , 7]:
-                err("Wrong Hex")
-                warn("Please Enter a validated hex code")
+        if self.color_id not in range(1, 9):
+            err("Wrong input")
+            warn("You must enter a number from 1 to 8")
+            return
+
+        # Custom HEX color
+        if self.color_id == 8:
+            prompt = (
+                f"{Fore.MAGENTA}Custom HEX Color"
+                f"{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+            )
+
+            self.color_hex = input(prompt).strip()
+
+            if not self.is_valid_hex(self.color_hex):
+                err("Wrong HEX")
+                warn("Please enter a valid HEX color (e.g. #FF5733)")
+                return
 
             self.color = self.hex_to_ansi(self.color_hex)
-        
-        self.color = self.colors[self.color_id]
-                
-        
+
+        # Predefined colors
+        else:
+            self.color = self.colors[self.color_id]
+
+        print(f"\n{self.color}Selected Color{Style.RESET_ALL}")
+
+    def is_valid_hex(self, hex_color):
+        return bool(re.fullmatch(r"#?[0-9A-Fa-f]{6}", hex_color))
+
     def hex_to_ansi(self, hex_color):
         hex_color = hex_color.lstrip("#")
 
@@ -1335,10 +1355,7 @@ class SpinnerManager:
         g = int(hex_color[2:4], 16)
         b = int(hex_color[4:6], 16)
 
-        return f"\033[38;2;{r};{g};{b}m"
-    
-    def is_valid_hex(self, hex_color):
-        return bool(re.fullmatch(r"#?[0-9A-Fa-f]{6}", hex_color))       
+        return f"\033[38;2;{r};{g};{b}m" 
 
     def start(self):
         termilator_input = CustomInput()
