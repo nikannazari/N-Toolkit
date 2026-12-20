@@ -1314,17 +1314,6 @@ class SpinnerManager:
             warn("You must enter a number from 1 to 8")
             return
         
-        self.colors = {
-            1 : Fore.RED,
-            2 : Fore.GREEN,
-            3 : Fore.BLUE,
-            4 : Fore.YELLOW,
-            5 : Fore.MAGENTA,
-            6 : Fore.CYAN,
-            7 : Fore.WHITE,
-            8 : Style.RESET_ALL,
-        }
-        
         if self.color_id == 8:
             prompt = f"{Fore.MAGENTA}Colors [1 to 8]{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
             self.color_hex = input(prompt)
