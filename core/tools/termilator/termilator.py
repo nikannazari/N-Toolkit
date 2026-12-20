@@ -1235,7 +1235,7 @@ class SpinnerManager:
     def create(self):
         self.spinner_styles_help()
         prompt = f"{Fore.MAGENTA}Styles [1 to 7]{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
-        self.style = int(input(prompt))        
+        self.style = int(input(prompt))       
 
         if not self.style in range(1,8):
             err("Wrong input")
@@ -1285,6 +1285,56 @@ class SpinnerManager:
 
         else:
             self.frames = self.styles[self.style]
+
+        self.spinner_colors_help()
+        prompt = f"{Fore.MAGENTA}Colors [1 to 8]{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        try: 
+            self.color_id = int(input(prompt))     
+        
+        except:
+           err("Wrong input")
+           warn("You must enter a number from 1 to 8")
+           return
+       
+        if not self.color_id in range(1,9):
+            err("Wrong input")
+            warn("You must enter a number from 1 to 8")
+            return
+        
+        self.colors = {
+            1 : Fore.RED,
+            2 : Fore.GREEN,
+            3 : Fore.BLUE,
+            4 : Fore.YELLOW,
+            5 : Fore.MAGENTA,
+            6 : Fore.CYAN,
+            7 : Fore.WHITE,
+            8 : Style.RESET_ALL,
+        }
+        
+        if self.color_id == 8:
+            prompt = f"{Fore.MAGENTA}Colors [1 to 8]{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+            self.color_hex = input(prompt)
+
+            if not len(self.color_hex) in [6 , 7]:
+                err("Wrong Hex")
+                warn("Please Enter a validated hex code")
+
+            self.color = self.hex_to_ansi(self.color_hex)
+        
+        self.color = self.colors[self.color_id]
+        
+        print(self.color)        
+        
+        
+    # def hex_to_ansi(self, hex_color):
+    #     hex_color = hex_color.lstrip("#")
+
+    #     r = int(hex_color[0:2], 16)
+    #     g = int(hex_color[2:4], 16)
+    #     b = int(hex_color[4:6], 16)
+
+    #     return f"\033[38;2;{r};{g};{b}m"             
 
     def start(self):
         termilator_input = CustomInput()
