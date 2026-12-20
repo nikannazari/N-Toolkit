@@ -1315,7 +1315,7 @@ class SpinnerManager:
             return
         
         if self.color_id == 8:
-            prompt = f"{Fore.MAGENTA}Colors [1 to 8]{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+            prompt = f"{Fore.MAGENTA}Custom Hex Color:{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
             self.color_hex = input(prompt)
 
             if not len(self.color_hex) in [6 , 7]:
