@@ -1081,6 +1081,17 @@ class SpinnerManager:
 
             7: []
         }
+       
+        self.colors = {
+            1 : Fore.RED,
+            2 : Fore.GREEN,
+            3 : Fore.BLUE,
+            4 : Fore.YELLOW,
+            5 : Fore.MAGENTA,
+            6 : Fore.CYAN,
+            7 : Fore.WHITE,
+            8 : Style.RESET_ALL,
+        }
         
     def spinner_menu(self):
         print(f"""
