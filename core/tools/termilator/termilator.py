@@ -1276,29 +1276,7 @@ class SpinnerManager:
             err("Wrong input")
             warn("You should enter number from 1 to 7")
             return
-        
-        self.styles = {
-            1: ["|", "/", "-", "\\"],
 
-            2: [".", "..", "..."],
-
-            3: [
-                "⠋", "⠙", "⠹", "⠸", "⠼",
-                "⠴", "⠦", "⠧", "⠇", "⠏"
-            ],
-
-            4: ["◐", "◓", "◑", "◒"],
-
-            5: ["▖", "▘", "▝", "▗"],
-
-            6: [
-                "←", "↖", "↑", "↗",
-                "→", "↘", "↓", "↙"
-            ],
-
-            7: []
-        }
-        
         if self.style == 7:
             prompt = f"{Fore.MAGENTA}Enter frames number{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
             frame = input(prompt)
