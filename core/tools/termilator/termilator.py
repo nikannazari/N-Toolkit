@@ -1231,6 +1231,61 @@ class SpinnerManager:
     ║  {Fore.RED}0. Back{Fore.CYAN}                                             ║
     ╚══════════════════════════════════════════════════════╝
     {Style.RESET_ALL}""")
+        
+    def create(self):
+        self.spinner_styles_help()
+        prompt = f"{Fore.MAGENTA}Styles [1 to 7]{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        self.style = int(input(prompt))        
+
+        if not self.style in range(1,8):
+            err("Wrong input")
+            warn("You should enter number from 1 to 7")
+            return
+        
+        self.styles = {
+            1: ["|", "/", "-", "\\"],
+
+            2: [".", "..", "..."],
+
+            3: [
+                "⠋", "⠙", "⠹", "⠸", "⠼",
+                "⠴", "⠦", "⠧", "⠇", "⠏"
+            ],
+
+            4: ["◐", "◓", "◑", "◒"],
+
+            5: ["▖", "▘", "▝", "▗"],
+
+            6: [
+                "←", "↖", "↑", "↗",
+                "→", "↘", "↓", "↙"
+            ],
+
+            7: []
+        }
+        
+        if self.style == 7:
+            prompt = f"{Fore.MAGENTA}Enter frames number{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+            frame = input(prompt)
+            
+            try:
+                frame = int(frame)
+
+            except:
+                err("Wrong input")
+                warn("you must enter a number")
+                return
+
+            self.frames = []
+            for _ in range(frame):
+                prompt = f"{Fore.MAGENTA}frame{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+                frame = input(prompt)
+                
+                self.frames.append(frame)
+
+        else:
+            self.frames = self.styles[self.style]
+            print(self.frames)
 
     def start(self):
         termilator_input = CustomInput()
@@ -1263,7 +1318,7 @@ class SpinnerManager:
                 continue
             
             if command == "1":
-                self.create_progress()
+                self.create()
                 
             elif command == "2":
                 self.spinner_styles_help()
