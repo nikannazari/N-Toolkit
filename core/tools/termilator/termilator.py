@@ -5,6 +5,7 @@ termilator.py - Core logic of Termilator
 import os
 import sys
 import time
+import re
 import shlex
 import pyfiglet
 import random
@@ -1334,7 +1335,10 @@ class SpinnerManager:
         g = int(hex_color[2:4], 16)
         b = int(hex_color[4:6], 16)
 
-        return f"\033[38;2;{r};{g};{b}m"             
+        return f"\033[38;2;{r};{g};{b}m"
+    
+    def is_valid_hex(self, hex_color):
+        return bool(re.fullmatch(r"#?[0-9A-Fa-f]{6}", hex_color))       
 
     def start(self):
         termilator_input = CustomInput()
