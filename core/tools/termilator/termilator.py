@@ -1327,14 +1327,14 @@ class SpinnerManager:
         print(self.color)        
         
         
-    # def hex_to_ansi(self, hex_color):
-    #     hex_color = hex_color.lstrip("#")
+    def hex_to_ansi(self, hex_color):
+        hex_color = hex_color.lstrip("#")
 
-    #     r = int(hex_color[0:2], 16)
-    #     g = int(hex_color[2:4], 16)
-    #     b = int(hex_color[4:6], 16)
+        r = int(hex_color[0:2], 16)
+        g = int(hex_color[2:4], 16)
+        b = int(hex_color[4:6], 16)
 
-    #     return f"\033[38;2;{r};{g};{b}m"             
+        return f"\033[38;2;{r};{g};{b}m"             
 
     def start(self):
         termilator_input = CustomInput()
