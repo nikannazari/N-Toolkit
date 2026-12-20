@@ -1285,7 +1285,6 @@ class SpinnerManager:
 
         else:
             self.frames = self.styles[self.style]
-            print(self.frames)
 
     def start(self):
         termilator_input = CustomInput()
