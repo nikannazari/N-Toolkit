@@ -1475,11 +1475,23 @@ class Spinner:
         
         self.speed = speed
         
-    # def show(self , message = "Loading"):
-    #     index = 0
-        
-    #     try:
-    #         while True:
-    #             frame = self.frames[index]
-                
-    #             sys.stdout 
+
+    def show(self, message="Loading..."):
+        index = 0
+
+        try:
+            while True:
+                frame = self.frames[index]
+
+                sys.stdout.write(
+                    f"\r{self.color}{frame}{Style.RESET_ALL} {message}"
+                )
+                sys.stdout.flush()
+
+                time.sleep(self.speed)
+
+                index = (index + 1) % len(self.frames)
+
+        except KeyboardInterrupt:
+            sys.stdout.write("\r\033[2K")
+            sys.stdout.flush()
