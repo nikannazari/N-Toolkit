@@ -1401,11 +1401,11 @@ class SpinnerManager:
         if self.speed_id == 6:
             prompt = f"{Fore.MAGENTA}Speed (interval is in seconds){Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
             try:
-                self.speed = int(input(prompt))
+                self.speed = float(input(prompt))
                 
             except ValueError:
                 err("Wrong input")
-                warn("You must enter a number from 1 to 6")
+                warn("You must enter a number")
                 return
             
         else:
