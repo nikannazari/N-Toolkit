@@ -1269,6 +1269,12 @@ class SpinnerManager:
     {Style.RESET_ALL}""")
         
     def create(self):
+
+        self.get_style()
+            
+        self.get_color()
+
+    def get_style(self):
         self.spinner_styles_help()
         prompt = f"{Fore.MAGENTA}Styles [1 to 7]{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
         try:
@@ -1305,9 +1311,11 @@ class SpinnerManager:
 
         else:
             self.frames = self.styles[self.style]
-            
-        self.get_color()
-
+        
+        # ok("Frames saved sucessfully")        
+        # for frame in self.frames:
+        #     info(frame)
+    
     def get_color(self):
         self.spinner_colors_help()
 
