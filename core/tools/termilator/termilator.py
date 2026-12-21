@@ -1459,3 +1459,27 @@ class SpinnerManager:
                 
             elif command == "5":
                 self.spinner_examples()    
+
+
+
+class Spinner:
+    def __init__(
+        self,
+        frames,
+        color,
+        speed
+    ):
+        self.frames = frames
+        
+        self.color = color
+        
+        self.speed = speed
+        
+    # def show(self , message = "Loading"):
+    #     index = 0
+        
+    #     try:
+    #         while True:
+    #             frame = self.frames[index]
+                
+    #             sys.stdout 
