@@ -1312,9 +1312,9 @@ class SpinnerManager:
         else:
             self.frames = self.styles[self.style]
         
-        # ok("Frames saved sucessfully")        
-        # for frame in self.frames:
-        #     info(frame)
+        ok("Frames saved sucessfully")        
+        for frame in self.frames:
+            info(frame)
     
     def get_color(self):
         self.spinner_colors_help()
