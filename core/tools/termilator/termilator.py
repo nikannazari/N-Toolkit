@@ -1110,7 +1110,7 @@ class SpinnerManager:
     ╠══════════════════════════════════════════════╣
     ║                                              ║
     ║  {Fore.GREEN}1.{Style.RESET_ALL} Create Spinner                           {Fore.CYAN}║
-    ║  {Fore.GREEN}2.{Style.RESET_ALL} Spinner Styles Help                     {Fore.CYAN}║
+    ║  {Fore.GREEN}2.{Style.RESET_ALL} Spinner Styles Help                      {Fore.CYAN}║
     ║  {Fore.GREEN}3.{Style.RESET_ALL} Colors Help                              {Fore.CYAN}║
     ║  {Fore.GREEN}4.{Style.RESET_ALL} Animation Speed Help                     {Fore.CYAN}║
     ║  {Fore.GREEN}5.{Style.RESET_ALL} Spinner Examples                         {Fore.CYAN}║
@@ -1401,7 +1401,7 @@ class SpinnerManager:
         if self.speed_id == 6:
             prompt = f"{Fore.MAGENTA}Speed (interval is in seconds){Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
             try:
-                self.speed = input(prompt)
+                self.speed = int(input(prompt))
                 
             except ValueError:
                 err("Wrong input")
