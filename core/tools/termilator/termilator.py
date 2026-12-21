@@ -1282,6 +1282,8 @@ class SpinnerManager:
         self.get_style()
             
         self.get_color()
+        
+        self.get_speed()
 
     def get_style(self):
         self.spinner_styles_help()
