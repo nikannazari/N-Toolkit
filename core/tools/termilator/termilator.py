@@ -1372,7 +1372,7 @@ class SpinnerManager:
 
     def get_speed(self):
         self.spinner_speed_help()
-        prompt = f"{Fore.MAGENTA}Styles [1 to 7]{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        prompt = f"{Fore.MAGENTA}Speed [1 to 6]{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
 
         try:
             self.speed_id = int(input(prompt))
