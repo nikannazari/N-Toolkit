@@ -1094,6 +1094,15 @@ class SpinnerManager:
             8 : Style.RESET_ALL,
         }
         
+        self.speeds = {
+            1: 0.50,  # Very Slow
+            2: 0.30,  # Slow
+            3: 0.10,  # Normal
+            4: 0.05,  # Fast
+            5: 0.02,  # Very Fast
+            6: "Custom"
+        }    
+        
     def spinner_menu(self):
         print(f"""
     {Fore.CYAN}╔══════════════════════════════════════════════╗
