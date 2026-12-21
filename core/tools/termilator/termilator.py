@@ -1373,18 +1373,33 @@ class SpinnerManager:
         prompt = f"{Fore.MAGENTA}Styles [1 to 7]{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
 
         try:
-            self.speed = int(input(prompt))
+            self.speed_id = int(input(prompt))
             
         except ValueError:
             err("Wrong input")
             warn("You must enter a number from 1 to 6")
             return
 
-        if self.speed not in range(1, 7):
+        if self.speed_id not in range(1, 7):
             err("Wrong input")
-            warn("You must enter a number from 1 to 8")
+            warn("You must enter a number from 1 to 6")
             return
 
+        if self.speed_id == 6:
+            prompt = f"{Fore.MAGENTA}Speed (interval is in seconds){Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+            try:
+                self.speed = input(prompt)
+                
+            except ValueError:
+                err("Wrong input")
+                warn("You must enter a number from 1 to 6")
+                return
+            
+        else:
+            self.speed = self.speeds[self.speed_id]
+            
+        ok(f"Selected speed : {self.speed}")
+            
 
     def is_valid_hex(self, hex_color):
         return bool(re.fullmatch(r"#?[0-9A-Fa-f]{6}", hex_color))
