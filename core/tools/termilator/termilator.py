@@ -1284,6 +1284,14 @@ class SpinnerManager:
         self.get_color()
         
         self.get_speed()
+        
+        spinner = Spinner(
+            self.frames,
+            self.color,
+            self.speed
+        )
+        
+        spinner.show()
 
     def get_style(self):
         self.spinner_styles_help()
@@ -1477,6 +1485,8 @@ class Spinner:
         
 
     def show(self, message="Loading..."):
+        warn("Press Ctrl + C to break")
+
         index = 0
 
         try:
