@@ -1271,7 +1271,13 @@ class SpinnerManager:
     def create(self):
         self.spinner_styles_help()
         prompt = f"{Fore.MAGENTA}Styles [1 to 7]{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
-        self.style = int(input(prompt))       
+        try:
+            self.style = int(input(prompt))       
+
+        except ValueError:
+            err("Wrong input")
+            warn("You must enter a number from 1 to 7")
+            return            
 
         if not self.style in range(1,8):
             err("Wrong input")
