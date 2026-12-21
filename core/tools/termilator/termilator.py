@@ -1291,7 +1291,10 @@ class SpinnerManager:
             self.speed
         )
         
-        spinner.show()
+        prompt = f"{Fore.MAGENTA}Massage{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        self.message = input(prompt)
+        
+        spinner.show(message=self.message)
 
     def get_style(self):
         self.spinner_styles_help()
