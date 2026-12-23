@@ -1536,7 +1536,7 @@ class ClipBoard:
     
         while True:
             try:
-                prompt = f"{Fore.MAGENTA}spinner{Style.RESET_ALL}{Fore.YELLOW} >>> {Style.RESET_ALL}"
+                prompt = f"{Fore.MAGENTA}clipboard{Style.RESET_ALL}{Fore.YELLOW} >>> {Style.RESET_ALL}"
                     
                 user_input = termilator_input.get_input(prompt).strip()
             except (EOFError, KeyboardInterrupt):
@@ -1554,7 +1554,7 @@ class ClipBoard:
                 return True
             
             if command in ["help" , "?"]:
-                self.spinner_menu()
+                self.clipboard_menu()
                 continue
             
             if command == "clear":
