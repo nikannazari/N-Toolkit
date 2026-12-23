@@ -1512,7 +1512,10 @@ class Spinner:
 
 class ClipBoard:
     def copy(self):
-        pass
+        prompt = f"{Fore.MAGENTA}Text{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        text = input(prompt)
+
+        pyperclip.copy(text)
     
     def clipboard_menu(self):
         print(f"""
