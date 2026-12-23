@@ -1508,3 +1508,7 @@ class Spinner:
         except KeyboardInterrupt:
             sys.stdout.write("\r\033[2K")
             sys.stdout.flush()
+
+
+class ClipBoard:
+    
