@@ -1564,7 +1564,7 @@ class ClipBoard:
                 continue
             
             if command == "1":
-                self.create()
+                self.copy()
                 
             elif command == "2":
                 self.spinner_styles_help()
