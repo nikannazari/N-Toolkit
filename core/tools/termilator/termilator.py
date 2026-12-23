@@ -12,7 +12,7 @@ import random
 import shutil
 from pathlib import Path
 from colorama import Fore , Style
-
+import pyperclip
 from src.services.custom_input import CustomInput
 
 
