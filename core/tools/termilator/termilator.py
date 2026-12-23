@@ -1516,6 +1516,7 @@ class ClipBoard:
         text = input(prompt)
 
         pyperclip.copy(text)
+        ok("Text was succsesfully saved")
     
     def clipboard_menu(self):
         print(f"""
