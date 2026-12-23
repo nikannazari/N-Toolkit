@@ -1511,6 +1511,9 @@ class Spinner:
 
 
 class ClipBoard:
+    def copy(self):
+        pass
+    
     def clipboard_menu(self):
         print(f"""
     {Fore.CYAN}╔══════════════════════════════════════════════╗
