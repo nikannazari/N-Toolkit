@@ -1529,3 +1529,49 @@ class ClipBoard:
 
         prompt = f"{Fore.MAGENTA}Select an option{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
         return input(prompt)
+    
+
+    def start(self):
+        termilator_input = CustomInput()
+    
+        while True:
+            try:
+                prompt = f"{Fore.MAGENTA}spinner{Style.RESET_ALL}{Fore.YELLOW} >>> {Style.RESET_ALL}"
+                    
+                user_input = termilator_input.get_input(prompt).strip()
+            except (EOFError, KeyboardInterrupt):
+                print(f"\n{Fore.CYAN}  Returning to Tool...{Style.RESET_ALL}\n")
+                return True
+
+            if not user_input:
+                continue
+            
+            parts = shlex.split(user_input)
+            command = parts[0].lower()
+            
+            if command in ["exit" , "quit" , "q" , "0"]:
+                print(f"\n{Fore.CYAN}  Returning to Tool...{Style.RESET_ALL}\n")
+                return True
+            
+            if command in ["help" , "?"]:
+                self.spinner_menu()
+                continue
+            
+            if command == "clear":
+                os.system("clear" if os.name == "posix" else "cls")    
+                continue
+            
+            if command == "1":
+                self.create()
+                
+            elif command == "2":
+                self.spinner_styles_help()
+
+            elif command == "3":
+                self.spinner_colors_help()
+                
+            elif command == "4":
+                self.spinner_speed_help()
+                
+            elif command == "5":
+                self.spinner_examples()    
