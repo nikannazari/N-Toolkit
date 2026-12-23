@@ -15,3 +15,6 @@ mss==10.2.0
 
 #=======Secure Kit#=======
 nltk==3.10.3
+
+#=======Secure Kit#=======
+pyperclip==1.11.0
