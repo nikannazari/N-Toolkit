@@ -1511,4 +1511,21 @@ class Spinner:
 
 
 class ClipBoard:
-    
+    def clipboard_menu(self):
+        print(f"""
+    {Fore.CYAN}╔══════════════════════════════════════════════╗
+    ║{Fore.YELLOW}                  CLIPBOARD                   {Fore.CYAN}║
+    ╠══════════════════════════════════════════════╣
+    ║                                              ║
+    ║  {Fore.GREEN}1.{Style.RESET_ALL} Copy to Clipboard                        {Fore.CYAN}║
+    ║  {Fore.GREEN}2.{Style.RESET_ALL} Read Clipboard                           {Fore.CYAN}║
+    ║  {Fore.GREEN}3.{Style.RESET_ALL} Clear Clipboard                          {Fore.CYAN}║
+    ║  {Fore.GREEN}4.{Style.RESET_ALL} Save Clipboard to File                   {Fore.CYAN}║
+    ║  {Fore.GREEN}5.{Style.RESET_ALL} Copy File to Clipboard                   {Fore.CYAN}║
+    ║                                              ║
+    ║  {Fore.RED}0.{Style.RESET_ALL} Back                                     {Fore.CYAN}║
+    ╚══════════════════════════════════════════════╝
+    {Style.RESET_ALL}""")
+
+        prompt = f"{Fore.MAGENTA}Select an option{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        return input(prompt)
