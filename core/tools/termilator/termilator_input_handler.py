@@ -65,6 +65,12 @@ def execute_command(command: str , args: list):
         
         spinner.start()
 
+    if command == "clipboard":
+        clipboard = termilator.ClipBoard()
+        
+        clipboard.start()
+
+    
 def show_help():
     print(f"\n{Fore.CYAN}{Style.BRIGHT}  Terminal Toolkit Help{Style.RESET_ALL}")
     print(f"  {Fore.YELLOW}{'─' * 50}{Style.RESET_ALL}")
