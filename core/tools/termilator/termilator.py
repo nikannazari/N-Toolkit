@@ -1616,7 +1616,7 @@ class ClipBoard:
                 self.clear_clipboard()
                 
             elif command == "4":
-                self.spinner_speed_help()
+                self.save_clipboard()
                 
             elif command == "5":
                 self.spinner_examples()    
