@@ -1578,7 +1578,7 @@ class ClipBoard:
                 self.copy()
                 
             elif command == "2":
-                self.spinner_styles_help()
+                self.read_clipboard()
 
             elif command == "3":
                 self.spinner_colors_help()
