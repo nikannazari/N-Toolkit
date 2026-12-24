@@ -1563,7 +1563,7 @@ class ClipBoard:
             err("File Path cannot be empty")
             return
 
-        # path = Path(path)
+        path = Path(path)
 
 
         # try:
