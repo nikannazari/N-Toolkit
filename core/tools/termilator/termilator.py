@@ -1528,6 +1528,11 @@ class ClipBoard:
         print(f"\n{Fore.GREEN}Clipboard Content:{Style.RESET_ALL}")
         info(text)
 
+    def clear_clipboard(self):
+        pyperclip.copy("")
+
+        print(f"{Fore.GREEN}Clipboard cleared successfully!{Style.RESET_ALL}")
+
     def clipboard_menu(self):
         print(f"""
     {Fore.CYAN}╔══════════════════════════════════════════════╗
