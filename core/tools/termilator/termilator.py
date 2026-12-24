@@ -1565,9 +1565,12 @@ class ClipBoard:
 
         path_object = Path(path)
 
-
+        if not path_object.is_file():
+            err("File does not exist")
+            return
+        
         # try:
-        #     with open(filename, "r", encoding="utf-8") as file:
+        #     with open(path, "r", encoding="utf-8") as file:
         #         text = file.read()
 
         #     if not text:
