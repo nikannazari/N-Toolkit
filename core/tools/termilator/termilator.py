@@ -1613,7 +1613,7 @@ class ClipBoard:
                 self.read_clipboard()
 
             elif command == "3":
-                self.spinner_colors_help()
+                self.clear_clipboard()
                 
             elif command == "4":
                 self.spinner_speed_help()
