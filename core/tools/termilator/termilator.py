@@ -1555,6 +1555,42 @@ class ClipBoard:
         except OSError as e:
             err(f"Could not save file: {e}")
 
+    def copy_file_to_clipboard(self):
+        prompt = f"{Fore.MAGENTA}File Path{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        path = input(prompt)
+
+        if not path:
+            err("File Path cannot be empty")
+            return
+
+        # path = Path(path)
+
+
+        # try:
+        #     with open(filename, "r", encoding="utf-8") as file:
+        #         text = file.read()
+
+        #     if not text:
+        #         warn("File is empty")
+        #         return
+
+        #     pyperclip.copy(text)
+
+        #     print(
+        #         f"{Fore.GREEN}File contents copied to clipboard successfully!"
+        #         f"{Style.RESET_ALL}"
+        #     )
+
+        # except FileNotFoundError:
+        #     err("File not found")
+
+        # except PermissionError:
+        #     err("Permission denied")
+
+        # except OSError as error:
+        #     err(f"Could not read file: {error}")
+
+
     def clipboard_menu(self):
         print(f"""
     {Fore.CYAN}╔══════════════════════════════════════════════╗
