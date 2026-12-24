@@ -1541,24 +1541,19 @@ class ClipBoard:
             return
 
         prompt = f"{Fore.MAGENTA}File Path{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
-        filename = input(prompt).strip()
-
-        if not filename:
-            err("Filename cannot be empty")
-            warn("/home/user/files.txt")
+        path = input(prompt)
+        path = Path(path)
+            
+        if path.is_file():
+            err("File already exists")
             return
-
-        if not filename.endswith(".txt"):
-            filename += ".txt"
-
+            
         try:
-            with open(filename, "w", encoding="utf-8") as file:
-                file.write(text)
+            path.write_text(text, encoding="utf-8")
+            print(f"{Fore.YELLOW}[{Fore.RED}+{Fore.YELLOW}] {Fore.GREEN}File saved successfully!")
 
-            print(f"{Fore.GREEN}Clipboard saved successfully to {filename}{Style.RESET_ALL}")
-
-        except OSError as error:
-            err(f"Could not save file: {error}")
+        except OSError as e:
+            err(f"Could not save file: {e}")
 
     def clipboard_menu(self):
         print(f"""
