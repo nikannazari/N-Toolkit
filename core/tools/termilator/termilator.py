@@ -1653,4 +1653,4 @@ class ClipBoard:
                 self.save_clipboard()
                 
             elif command == "5":
-                self.spinner_examples()    
+                self.copy_file_to_clipboard()    
