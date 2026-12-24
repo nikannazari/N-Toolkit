@@ -1569,29 +1569,29 @@ class ClipBoard:
             err("File does not exist")
             return
         
-        # try:
-        #     with open(path, "r", encoding="utf-8") as file:
-        #         text = file.read()
+        try:
+            with open(path, "r", encoding="utf-8") as file:
+                text = file.read()
 
-        #     if not text:
-        #         warn("File is empty")
-        #         return
+            if not text:
+                warn("File is empty")
+                return
 
-        #     pyperclip.copy(text)
+            pyperclip.copy(text)
 
-        #     print(
-        #         f"{Fore.GREEN}File contents copied to clipboard successfully!"
-        #         f"{Style.RESET_ALL}"
-        #     )
+            print(
+                f"{Fore.GREEN}File contents copied to clipboard successfully!"
+                f"{Style.RESET_ALL}"
+            )
 
-        # except FileNotFoundError:
-        #     err("File not found")
+        except FileNotFoundError:
+            err("File not found")
 
-        # except PermissionError:
-        #     err("Permission denied")
+        except PermissionError:
+            err("Permission denied")
 
-        # except OSError as error:
-        #     err(f"Could not read file: {error}")
+        except OSError as error:
+            err(f"Could not read file: {error}")
 
 
     def clipboard_menu(self):
