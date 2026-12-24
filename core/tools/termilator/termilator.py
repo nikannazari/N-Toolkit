@@ -1517,7 +1517,17 @@ class ClipBoard:
 
         pyperclip.copy(text)
         ok("Text was succsesfully saved")
-    
+
+    def read_clipboard(self):
+        text = pyperclip.paste()
+
+        if not text:
+            warn("Clipboard is empty")
+            return
+
+        print(f"\n{Fore.GREEN}Clipboard Content:{Style.RESET_ALL}")
+        info(text)
+
     def clipboard_menu(self):
         print(f"""
     {Fore.CYAN}╔══════════════════════════════════════════════╗
