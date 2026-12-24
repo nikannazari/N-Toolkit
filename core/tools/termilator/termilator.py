@@ -1533,6 +1533,33 @@ class ClipBoard:
 
         print(f"{Fore.GREEN}Clipboard cleared successfully!{Style.RESET_ALL}")
 
+    def save_clipboard(self):
+        text = pyperclip.paste()
+
+        if not text:
+            warn("Clipboard is empty")
+            return
+
+        prompt = f"{Fore.MAGENTA}File Path{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        filename = input(prompt).strip()
+
+        if not filename:
+            err("Filename cannot be empty")
+            warn("/home/user/files.txt")
+            return
+
+        if not filename.endswith(".txt"):
+            filename += ".txt"
+
+        try:
+            with open(filename, "w", encoding="utf-8") as file:
+                file.write(text)
+
+            print(f"{Fore.GREEN}Clipboard saved successfully to {filename}{Style.RESET_ALL}")
+
+        except OSError as error:
+            err(f"Could not save file: {error}")
+
     def clipboard_menu(self):
         print(f"""
     {Fore.CYAN}╔══════════════════════════════════════════════╗
