@@ -70,6 +70,10 @@ def execute_command(command: str , args: list):
         
         clipboard.start()
 
+    if command == "notify":
+        notify = termilator.Notify()
+        
+        notify.start()
     
 def show_help():
     print(f"\n{Fore.CYAN}{Style.BRIGHT}  Terminal Toolkit Help{Style.RESET_ALL}")
