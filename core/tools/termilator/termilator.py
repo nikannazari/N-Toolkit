@@ -1674,4 +1674,47 @@ class Notify:
     ╚══════════════════════════════════════════════╝
     {Style.RESET_ALL}""")
 
+    def start(self):
+        termilator_input = CustomInput()
     
+        while True:
+            try:
+                prompt = f"{Fore.MAGENTA}clipboard{Style.RESET_ALL}{Fore.YELLOW} >>> {Style.RESET_ALL}"
+                    
+                user_input = termilator_input.get_input(prompt).strip()
+            except (EOFError, KeyboardInterrupt):
+                print(f"\n{Fore.CYAN}  Returning to Tool...{Style.RESET_ALL}\n")
+                return True
+
+            if not user_input:
+                continue
+            
+            parts = shlex.split(user_input)
+            command = parts[0].lower()
+            
+            if command in ["exit" , "quit" , "q" , "0"]:
+                print(f"\n{Fore.CYAN}  Returning to Tool...{Style.RESET_ALL}\n")
+                return True
+            
+            if command in ["help" , "?"]:
+                self.clipboard_menu()
+                continue
+            
+            if command == "clear":
+                os.system("clear" if os.name == "posix" else "cls")    
+                continue
+            
+            if command == "1":
+                self.copy()
+                
+            elif command == "2":
+                self.read_clipboard()
+
+            elif command == "3":
+                self.clear_clipboard()
+                
+            elif command == "4":
+                self.save_clipboard()
+                
+            elif command == "5":
+                self.copy_file_to_clipboard()    
