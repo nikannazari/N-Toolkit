@@ -1679,7 +1679,7 @@ class Notify:
     
         while True:
             try:
-                prompt = f"{Fore.MAGENTA}clipboard{Style.RESET_ALL}{Fore.YELLOW} >>> {Style.RESET_ALL}"
+                prompt = f"{Fore.MAGENTA}nofity{Style.RESET_ALL}{Fore.YELLOW} >>> {Style.RESET_ALL}"
                     
                 user_input = termilator_input.get_input(prompt).strip()
             except (EOFError, KeyboardInterrupt):
