@@ -1654,3 +1654,8 @@ class ClipBoard:
                 
             elif command == "5":
                 self.copy_file_to_clipboard()    
+
+
+
+class Notify:
+    pass
