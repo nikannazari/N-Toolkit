@@ -1658,6 +1658,37 @@ class ClipBoard:
 
 
 class Notify:
+    
+    def notification_types_help(self):
+        print(f"""
+    {Fore.CYAN}╔══════════════════════════════════════════════════════╗
+    ║              NOTIFICATION TYPES HELP                 ║
+    ╠══════════════════════════════════════════════════════╣
+    ║                                                      ║
+    ║  {Fore.YELLOW}1. Info{Fore.CYAN}                                               ║
+    ║     General information or status updates.           ║
+    ║     Example: Application started successfully.       ║
+    ║                                                      ║
+    ║  {Fore.GREEN}2. Success{Fore.CYAN}                                            ║
+    ║     Indicates that an operation completed correctly. ║
+    ║     Example: File downloaded successfully.           ║
+    ║                                                      ║
+    ║  {Fore.YELLOW}3. Warning{Fore.CYAN}                                            ║
+    ║     Alerts the user about a potential issue.          ║
+    ║     Example: Disk space is running low.               ║
+    ║                                                      ║
+    ║  {Fore.RED}4. Error{Fore.CYAN}                                              ║
+    ║     Indicates that an operation has failed.          ║
+    ║     Example: Connection to server failed.             ║
+    ║                                                      ║
+    ║  {Fore.MAGENTA}5. Custom{Fore.CYAN}                                             ║
+    ║     Create a notification with your own title        ║
+    ║     and message.                                      ║
+    ║                                                      ║
+    ║  {Fore.RED}0. Back{Fore.CYAN}                                                ║
+    ╚══════════════════════════════════════════════════════╝
+    {Style.RESET_ALL}""")
+
     def notify_menu(self):
         print(f"""
     {Fore.CYAN}╔══════════════════════════════════════════════╗
