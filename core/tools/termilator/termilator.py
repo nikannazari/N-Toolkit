@@ -1830,7 +1830,7 @@ class Notify:
                 self.copy()
                 
             elif command == "2":
-                self.read_clipboard()
+                self.notification_types_help()
 
             elif command == "3":
                 self.clear_clipboard()
