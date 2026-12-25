@@ -1689,6 +1689,36 @@ class Notify:
     ╚══════════════════════════════════════════════════════╝
     {Style.RESET_ALL}""")
 
+    def notification_icons_help(self):
+        print(f"""
+    {Fore.CYAN}╔══════════════════════════════════════════════════════╗
+    ║                  NOTIFICATION ICONS HELP             ║
+    ╠══════════════════════════════════════════════════════╣
+    ║                                                      ║
+    ║  {Fore.YELLOW}1. Info{Fore.CYAN}                                               ║
+    ║     Icon: {Fore.BLUE}dialog-information{Fore.CYAN}                           ║
+    ║     Used for general information.                    ║
+    ║                                                      ║
+    ║  {Fore.GREEN}2. Success{Fore.CYAN}                                            ║
+    ║     Icon: {Fore.GREEN}emblem-default{Fore.CYAN}                                ║
+    ║     Used for successful operations.                  ║
+    ║                                                      ║
+    ║  {Fore.YELLOW}3. Warning{Fore.CYAN}                                            ║
+    ║     Icon: {Fore.YELLOW}dialog-warning{Fore.CYAN}                                ║
+    ║     Used for warnings and potential problems.        ║
+    ║                                                      ║
+    ║  {Fore.RED}4. Error{Fore.CYAN}                                              ║
+    ║     Icon: {Fore.RED}dialog-error{Fore.CYAN}                                  ║
+    ║     Used when an operation fails.                    ║
+    ║                                                      ║
+    ║  {Fore.MAGENTA}5. Custom{Fore.CYAN}                                             ║
+    ║     Icon: Choose an installed system icon name       ║
+    ║     or provide a custom icon path.                   ║
+    ║                                                      ║
+    ║  {Fore.RED}0. Back{Fore.CYAN}                                                ║
+    ╚══════════════════════════════════════════════════════╝
+    {Style.RESET_ALL}""")
+
     def notify_menu(self):
         print(f"""
     {Fore.CYAN}╔══════════════════════════════════════════════╗
