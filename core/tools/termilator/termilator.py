@@ -1697,7 +1697,7 @@ class Notify:
                 return True
             
             if command in ["help" , "?"]:
-                self.clipboard_menu()
+                self.notify_menu()
                 continue
             
             if command == "clear":
