@@ -1839,4 +1839,5 @@ class Notify:
                 self.notification_duration_help()
                 
             elif command == "5":
-                self.copy_file_to_clipboard()    
+                self.notification_examples()
+    
