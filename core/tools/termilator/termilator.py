@@ -1719,6 +1719,32 @@ class Notify:
     ╚══════════════════════════════════════════════════════╝
     {Style.RESET_ALL}""")
 
+    def notification_duration_help(self):
+        print(f"""
+    {Fore.CYAN}╔══════════════════════════════════════════════════════╗
+    ║               NOTIFICATION DURATION HELP             ║
+    ╠══════════════════════════════════════════════════════╣
+    ║                                                      ║
+    ║  {Fore.YELLOW}1. Short{Fore.CYAN}                                               ║
+    ║     Duration: {Fore.GREEN}2000 ms (2 seconds){Fore.CYAN}                   ║
+    ║     A brief notification.                            ║
+    ║                                                      ║
+    ║  {Fore.YELLOW}2. Normal{Fore.CYAN}                                              ║
+    ║     Duration: {Fore.GREEN}5000 ms (5 seconds){Fore.CYAN}                   ║
+    ║     Standard notification duration.                  ║
+    ║                                                      ║
+    ║  {Fore.YELLOW}3. Long{Fore.CYAN}                                                ║
+    ║     Duration: {Fore.GREEN}10000 ms (10 seconds){Fore.CYAN}                 ║
+    ║     Keeps the notification visible longer.           ║
+    ║                                                      ║
+    ║  {Fore.YELLOW}4. Custom{Fore.CYAN}                                              ║
+    ║     Enter your own duration in milliseconds.         ║
+    ║     Example: {Fore.GREEN}7000{Fore.CYAN}                                      ║
+    ║                                                      ║
+    ║  {Fore.RED}0. Back{Fore.CYAN}                                                ║
+    ╚══════════════════════════════════════════════════════╝
+{Style.RESET_ALL}""")
+
     def notify_menu(self):
         print(f"""
     {Fore.CYAN}╔══════════════════════════════════════════════╗
