@@ -1658,4 +1658,20 @@ class ClipBoard:
 
 
 class Notify:
-    pass
+    def notify_menu(self):
+        print(f"""
+    {Fore.CYAN}╔══════════════════════════════════════════════╗
+    ║{Fore.YELLOW}                    NOTIFY                    {Fore.CYAN}║
+    ╠══════════════════════════════════════════════╣
+    ║                                              ║
+    ║  {Fore.GREEN}1.{Style.RESET_ALL} Send Notification                        {Fore.CYAN}║
+    ║  {Fore.GREEN}2.{Style.RESET_ALL} Notification Types Help                  {Fore.CYAN}║
+    ║  {Fore.GREEN}3.{Style.RESET_ALL} Icons Help                               {Fore.CYAN}║
+    ║  {Fore.GREEN}4.{Style.RESET_ALL} Duration Help                            {Fore.CYAN}║
+    ║  {Fore.GREEN}5.{Style.RESET_ALL} Notification Examples                    {Fore.CYAN}║
+    ║                                              ║
+    ║  {Fore.RED}0.{Style.RESET_ALL} Back                                     {Fore.CYAN}║
+    ╚══════════════════════════════════════════════╝
+    {Style.RESET_ALL}""")
+
+    
