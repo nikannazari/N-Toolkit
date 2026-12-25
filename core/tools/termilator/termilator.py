@@ -1833,7 +1833,7 @@ class Notify:
                 self.notification_types_help()
 
             elif command == "3":
-                self.clear_clipboard()
+                self.notification_icons_help()
                 
             elif command == "4":
                 self.save_clipboard()
