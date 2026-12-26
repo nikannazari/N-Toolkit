@@ -1796,6 +1796,62 @@ class Notify:
     ╚══════════════════════════════════════════════╝
     {Style.RESET_ALL}""")
 
+    def send_notification(self, title, message, notification_type="info",
+                        duration=5000, icon=None):
+
+        notification_types = {
+            "info": {
+                "icon": "dialog-information",
+                "urgency": "normal"
+            },
+            "success": {
+                "icon": "emblem-default",
+                "urgency": "normal"
+            },
+            "warning": {
+                "icon": "dialog-warning",
+                "urgency": "normal"
+            },
+            "error": {
+                "icon": "dialog-error",
+                "urgency": "critical"
+            }
+        }
+
+        notification = notification_types.get(
+            notification_type.lower()
+        )
+
+        if notification is None:
+            err("Invalid notification type")
+            return
+
+        if icon is None:
+            icon = notification["icon"]
+
+        command = [
+            "notify-send",
+            "--icon", icon,
+            "--urgency", notification["urgency"],
+            "--expire-time", str(duration),
+            title,
+            message
+        ]
+
+        try:
+            subprocess.run(command, check=True)
+
+            print(
+                f"{Fore.GREEN}Notification sent successfully!"
+                f"{Style.RESET_ALL}"
+            )
+
+        except FileNotFoundError:
+            err("notify-send is not installed")
+
+        except subprocess.CalledProcessError:
+            err("Failed to send notification")
+
     def start(self):
         termilator_input = CustomInput()
     
