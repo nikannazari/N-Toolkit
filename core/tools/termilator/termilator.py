@@ -1696,7 +1696,7 @@ class Notify:
     ╠══════════════════════════════════════════════════════╣
     ║                                                      ║
     ║  {Fore.YELLOW}1. Info{Fore.CYAN}                                             ║
-    ║     Icon: {Fore.BLUE}dialog-information{Fore.CYAN}                          ║
+    ║     Icon: {Fore.BLUE}dialog-information{Fore.CYAN}                         ║
     ║     Used for general information.                    ║
     ║                                                      ║
     ║  {Fore.GREEN}2. Success{Fore.CYAN}                                          ║
@@ -1715,7 +1715,7 @@ class Notify:
     ║     Icon: Choose an installed system icon name       ║
     ║     or provide a custom icon path.                   ║
     ║                                                      ║
-    ║  {Fore.RED}0. Back{Fore.CYAN}                                              ║
+    ║  {Fore.RED}0. Back{Fore.CYAN}                                             ║
     ╚══════════════════════════════════════════════════════╝
     {Style.RESET_ALL}""")
 
