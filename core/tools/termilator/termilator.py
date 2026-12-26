@@ -1665,27 +1665,27 @@ class Notify:
     ║              NOTIFICATION TYPES HELP                 ║
     ╠══════════════════════════════════════════════════════╣
     ║                                                      ║
-    ║  {Fore.YELLOW}1. Info{Fore.CYAN}                                               ║
+    ║  {Fore.YELLOW}1. Info{Fore.CYAN}                                             ║
     ║     General information or status updates.           ║
     ║     Example: Application started successfully.       ║
     ║                                                      ║
-    ║  {Fore.GREEN}2. Success{Fore.CYAN}                                            ║
+    ║  {Fore.GREEN}2. Success{Fore.CYAN}                                          ║
     ║     Indicates that an operation completed correctly. ║
     ║     Example: File downloaded successfully.           ║
     ║                                                      ║
-    ║  {Fore.YELLOW}3. Warning{Fore.CYAN}                                            ║
-    ║     Alerts the user about a potential issue.          ║
-    ║     Example: Disk space is running low.               ║
+    ║  {Fore.YELLOW}3. Warning{Fore.CYAN}                                          ║
+    ║     Alerts the user about a potential issue.         ║
+    ║     Example: Disk space is running low.              ║
     ║                                                      ║
-    ║  {Fore.RED}4. Error{Fore.CYAN}                                              ║
+    ║  {Fore.RED}4. Error{Fore.CYAN}                                            ║
     ║     Indicates that an operation has failed.          ║
-    ║     Example: Connection to server failed.             ║
+    ║     Example: Connection to server failed.            ║
     ║                                                      ║
-    ║  {Fore.MAGENTA}5. Custom{Fore.CYAN}                                             ║
+    ║  {Fore.MAGENTA}5. Custom{Fore.CYAN}                                           ║
     ║     Create a notification with your own title        ║
-    ║     and message.                                      ║
+    ║     and message.                                     ║
     ║                                                      ║
-    ║  {Fore.RED}0. Back{Fore.CYAN}                                                ║
+    ║  {Fore.RED}0. Back{Fore.CYAN}                                              ║
     ╚══════════════════════════════════════════════════════╝
     {Style.RESET_ALL}""")
 
