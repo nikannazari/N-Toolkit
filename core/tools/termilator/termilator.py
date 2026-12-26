@@ -1751,32 +1751,32 @@ class Notify:
     ║                 NOTIFICATION EXAMPLES                ║
     ╠══════════════════════════════════════════════════════╣
     ║                                                      ║
-    ║  {Fore.YELLOW}1. Information Notification{Fore.CYAN}                           ║
-    ║     Title: {Fore.GREEN}Terminal Toolkit{Fore.CYAN}                               ║
-    ║     Message: Application is running.                ║
-    ║     Type: {Fore.BLUE}Info{Fore.CYAN}                                          ║
+    ║  {Fore.YELLOW}1. Information Notification{Fore.CYAN}                         ║
+    ║     Title: {Fore.GREEN}Terminal Toolkit{Fore.CYAN}                          ║
+    ║     Message: Application is running.                 ║
+    ║     Type: {Fore.BLUE}Info{Fore.CYAN}                                       ║
     ║                                                      ║
-    ║  {Fore.YELLOW}2. Success Notification{Fore.CYAN}                              ║
-    ║     Title: {Fore.GREEN}Download Complete{Fore.CYAN}                              ║
+    ║  {Fore.YELLOW}2. Success Notification{Fore.CYAN}                             ║
+    ║     Title: {Fore.GREEN}Download Complete{Fore.CYAN}                          ║
     ║     Message: Your file was downloaded successfully.  ║
-    ║     Type: {Fore.GREEN}Success{Fore.CYAN}                                       ║
+    ║     Type: {Fore.GREEN}Success{Fore.CYAN}                                    ║
     ║                                                      ║
-    ║  {Fore.YELLOW}3. Warning Notification{Fore.CYAN}                              ║
-    ║     Title: {Fore.GREEN}Low Disk Space{Fore.CYAN}                                  ║
+    ║  {Fore.YELLOW}3. Warning Notification{Fore.CYAN}                             ║
+    ║     Title: {Fore.GREEN}Low Disk Space{Fore.CYAN}                             ║
     ║     Message: Your disk is almost full.               ║
-    ║     Type: {Fore.YELLOW}Warning{Fore.CYAN}                                       ║
+    ║     Type: {Fore.YELLOW}Warning{Fore.CYAN}                                    ║
     ║                                                      ║
-    ║  {Fore.YELLOW}4. Error Notification{Fore.CYAN}                                ║
-    ║     Title: {Fore.GREEN}Connection Failed{Fore.CYAN}                               ║
+    ║  {Fore.YELLOW}4. Error Notification{Fore.CYAN}                               ║
+    ║     Title: {Fore.GREEN}Connection Failed{Fore.CYAN}                          ║
     ║     Message: Unable to connect to the server.        ║
-    ║     Type: {Fore.RED}Error{Fore.CYAN}                                         ║
+    ║     Type: {Fore.RED}Error{Fore.CYAN}                                      ║
     ║                                                      ║
-    ║  {Fore.YELLOW}5. Custom Notification{Fore.CYAN}                               ║
-    ║     Title: {Fore.GREEN}My Notification{Fore.CYAN}                                 ║
+    ║  {Fore.YELLOW}5. Custom Notification{Fore.CYAN}                              ║
+    ║     Title: {Fore.GREEN}My Notification{Fore.CYAN}                            ║
     ║     Message: This is a custom notification.          ║
-    ║     Type: {Fore.MAGENTA}Custom{Fore.CYAN}                                        ║
+    ║     Type: {Fore.MAGENTA}Custom{Fore.CYAN}                                     ║
     ║                                                      ║
-    ║  {Fore.RED}0. Back{Fore.CYAN}                                                ║
+    ║  {Fore.RED}0. Back{Fore.CYAN}                                              ║
     ╚══════════════════════════════════════════════════════╝
     {Style.RESET_ALL}""")
 
