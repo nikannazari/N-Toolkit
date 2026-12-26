@@ -1685,7 +1685,7 @@ class Notify:
     ║     Create a notification with your own title        ║
     ║     and message.                                     ║
     ║                                                      ║
-    ║  {Fore.RED}0. Back{Fore.CYAN}                                              ║
+    ║  {Fore.RED}0. Back{Fore.CYAN}                                             ║
     ╚══════════════════════════════════════════════════════╝
     {Style.RESET_ALL}""")
 
