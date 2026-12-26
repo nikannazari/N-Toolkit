@@ -1797,8 +1797,7 @@ class Notify:
     ╚══════════════════════════════════════════════╝
     {Style.RESET_ALL}""")
 
-    def send_notification(self, title, message, notification_type="info",
-                        duration=5000, icon=None):
+    def send_notification(self , title , message , notification_type="info" , duration=5000 , icon=None):
 
         notification_types = {
             "info": {
