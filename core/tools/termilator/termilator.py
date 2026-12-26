@@ -1752,7 +1752,7 @@ class Notify:
     ╠══════════════════════════════════════════════════════╣
     ║                                                      ║
     ║  {Fore.YELLOW}1. Information Notification{Fore.CYAN}                         ║
-    ║     Title: {Fore.GREEN}Terminal Toolkit{Fore.CYAN}                         ║
+    ║     Title: {Fore.GREEN}Terminal Toolkit{Fore.CYAN}                          ║
     ║     Message: Application is running.                 ║
     ║     Type: {Fore.BLUE}Info{Fore.CYAN}                                       ║
     ║                                                      ║
