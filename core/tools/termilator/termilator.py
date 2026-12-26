@@ -10,6 +10,7 @@ import shlex
 import pyfiglet
 import random
 import shutil
+import subprocess
 from pathlib import Path
 from colorama import Fore , Style
 import pyperclip
