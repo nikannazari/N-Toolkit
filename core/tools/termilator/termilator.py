@@ -1726,8 +1726,8 @@ class Notify:
     ╠══════════════════════════════════════════════════════╣
     ║                                                      ║
     ║  {Fore.YELLOW}1. Short{Fore.CYAN}                                            ║
-    ║     Duration: {Fore.GREEN}2000 ms (2 seconds){Fore.CYAN}                   ║
-    ║     A brief notification.                             ║
+    ║     Duration: {Fore.GREEN}2000 ms (2 seconds){Fore.CYAN}                    ║
+    ║     A brief notification.                            ║
     ║                                                      ║
     ║  {Fore.YELLOW}2. Normal{Fore.CYAN}                                           ║
     ║     Duration: {Fore.GREEN}5000 ms (5 seconds){Fore.CYAN}                    ║
