@@ -1815,6 +1815,9 @@ class Notify:
     ║  {Fore.RED}0.{Style.RESET_ALL} Back                                     {Fore.CYAN}║
     ╚══════════════════════════════════════════════╝
     {Style.RESET_ALL}""")
+        
+    def notification_input(self):
+        pass
 
     def start(self):
         termilator_input = CustomInput()
