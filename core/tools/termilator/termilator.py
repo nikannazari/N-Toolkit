@@ -1847,15 +1847,15 @@ class Notify:
         
         if self.icon == 5:
             prompt = f"{Fore.MAGENTA}Icon Path{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
-            self.icon_path_object = input(prompt)
+            self.icon_path = input(prompt)
             
-            self.icon_path_object = Path(self.icon_path_object)
+            self.icon_path = Path(self.icon_path)
             
-            if not self.icon_path_object.is_file():
+            if not self.icon_path.is_file():
                 err("File does not exists")
                 return    
             
-            self.icon_path = self.icon_path_object.resolve()
+            self.icon_path = self.icon_path.resolve()
         
     def start(self):
         termilator_input = CustomInput()
