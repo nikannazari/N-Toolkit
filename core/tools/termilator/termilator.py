@@ -1845,6 +1845,18 @@ class Notify:
             err("Input must be a number from 1 to 5")
             return
         
+        if self.icon == 5:
+            prompt = f"{Fore.MAGENTA}Icon Path{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+            self.icon_path_object = input(prompt)
+            
+            self.icon_path_object = Path(self.icon_path_object)
+            
+            if not self.icon_path_object.is_file():
+                err("File does not exists")
+                return    
+            
+            self.icon_path = self.icon_path_object.resolve()
+        
     def start(self):
         termilator_input = CustomInput()
     
