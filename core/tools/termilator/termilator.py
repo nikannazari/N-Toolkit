@@ -1660,6 +1660,8 @@ class ClipBoard:
 
 class Notify:
     
+    
+    
     def notification_types_help(self):
         print(f"""
     {Fore.CYAN}╔══════════════════════════════════════════════════════╗
@@ -1843,25 +1845,6 @@ class Notify:
                 self.notification_examples()
                 
     def send_notification(self , title , message , notification_type="info" , duration=5000 , icon=None):
-
-        notification_types = {
-            "info": {
-                "icon": "dialog-information",
-                "urgency": "normal"
-            },
-            "success": {
-                "icon": "emblem-default",
-                "urgency": "normal"
-            },
-            "warning": {
-                "icon": "dialog-warning",
-                "urgency": "normal"
-            },
-            "error": {
-                "icon": "dialog-error",
-                "urgency": "critical"
-            }
-        }
 
         notification = notification_types.get(
             notification_type.lower()
