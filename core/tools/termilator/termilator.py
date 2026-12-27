@@ -1830,7 +1830,21 @@ class Notify:
         if not self.type in range(1,6):
             err("Input must be a number from 1 to 5")
             return
+        
+        self.notification_icons_help()
+        prompt = f"{Fore.MAGENTA}Notification Icon{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        
+        try:
+            self.icon = int(input(prompt))
+            
+        except ValueError:
+            err("Input must be a number from 1 to 5")
+            return
 
+        # if not self.icon in range(1,6):
+        #     err("Input must be a number from 1 to 5")
+        #     return
+        
     def start(self):
         termilator_input = CustomInput()
     
