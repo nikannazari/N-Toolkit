@@ -1841,9 +1841,9 @@ class Notify:
             err("Input must be a number from 1 to 5")
             return
 
-        # if not self.icon in range(1,6):
-        #     err("Input must be a number from 1 to 5")
-        #     return
+        if not self.icon in range(1,6):
+            err("Input must be a number from 1 to 5")
+            return
         
     def start(self):
         termilator_input = CustomInput()
