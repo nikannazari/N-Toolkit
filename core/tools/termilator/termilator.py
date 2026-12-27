@@ -1863,7 +1863,7 @@ class Notify:
                 
     def send_notification(self , title , message , notification_type="info" , duration=5000 , icon=None):
 
-        notification = notification_types.get(
+        notification = self.notification_types.get(
             notification_type.lower()
         )
 
