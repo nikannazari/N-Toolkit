@@ -1821,12 +1821,15 @@ class Notify:
         prompt = f"{Fore.MAGENTA}Notification Type{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
         
         try:
-            self.message = int(input(prompt))     
+            self.type = int(input(prompt))     
 
         except ValueError:
             err("Input must be a number from 1 to 5")
+            return
         
-        
+        if not self.type in range(1,6):
+            err("Input must be a number from 1 to 5")
+            return
 
     def start(self):
         termilator_input = CustomInput()
