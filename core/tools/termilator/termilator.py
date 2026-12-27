@@ -1660,7 +1660,8 @@ class ClipBoard:
 
 class Notify:
     
-    
+    def __init__(self):
+        pass
     
     def notification_types_help(self):
         print(f"""
