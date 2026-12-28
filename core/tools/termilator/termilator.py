@@ -1856,6 +1856,9 @@ class Notify:
                 return    
             
             self.icon_path = self.icon_path.resolve()
+            
+        self.notification_types_help()
+        # prompt = f"{Fore.MAGENTA}Notification Type{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
         
     def start(self):
         termilator_input = CustomInput()
