@@ -1871,8 +1871,11 @@ class Notify:
         if not self.duration in range(1,5):
             err("Wrong input")
             warn("You should Enter a number from 1 to 4")
-            return          
+            return
         
+        if self.duration == 4:
+            prompt = f"{Fore.MAGENTA}Duration{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+            
     def start(self):
         termilator_input = CustomInput()
     
