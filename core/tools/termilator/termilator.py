@@ -1862,6 +1862,11 @@ class Notify:
         
         try:
             self.duration = int(input(prompt))
+            
+        except ValueError:
+            err("Wrong input")
+            warn("You should Enter a number from 1 to 4")
+            return
         
     def start(self):
         termilator_input = CustomInput()
