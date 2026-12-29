@@ -1818,7 +1818,7 @@ class Notify:
         
     def notification_input(self):
         prompt = f"{Fore.MAGENTA}Notification Title{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
-        
+        self.title = input(prompt)
         
         self.notification_types_help()
         prompt = f"{Fore.MAGENTA}Notification Type{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
