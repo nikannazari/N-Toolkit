@@ -1817,6 +1817,9 @@ class Notify:
     {Style.RESET_ALL}""")
         
     def notification_input(self):
+        prompt = f"{Fore.MAGENTA}Notification Title{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+        
+        
         self.notification_types_help()
         prompt = f"{Fore.MAGENTA}Notification Type{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
         
@@ -1884,7 +1887,11 @@ class Notify:
                 err("Wrong input")
                 warn("You should Enter a number")
                 return
-                        
+        
+        # self.send_notification(
+        #     title=
+        # )
+        
     def start(self):
         termilator_input = CustomInput()
     
