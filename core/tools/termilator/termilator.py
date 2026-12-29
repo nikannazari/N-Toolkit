@@ -1892,7 +1892,8 @@ class Notify:
                 return
         
         self.send_notification(
-            title=self.title
+            title=self.title,
+            message=self.massage
         )
         
     def start(self):
