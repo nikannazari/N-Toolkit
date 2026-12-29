@@ -1875,7 +1875,11 @@ class Notify:
         
         if self.duration == 4:
             prompt = f"{Fore.MAGENTA}Duration{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+            self.duration = input(prompt)
             
+            try:
+                self.duration = int(self.duration)
+                        
     def start(self):
         termilator_input = CustomInput()
     
