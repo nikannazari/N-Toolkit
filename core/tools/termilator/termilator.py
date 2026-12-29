@@ -1874,7 +1874,7 @@ class Notify:
             return
         
         if self.duration == 4:
-            # prompt = f"{Fore.MAGENTA}Custom Duration (ms){Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+            prompt = f"{Fore.MAGENTA}Custom Duration (ms){Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
             self.duration = input(prompt)
             
             try:
