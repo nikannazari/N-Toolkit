@@ -1891,9 +1891,9 @@ class Notify:
                 warn("You should Enter a number")
                 return
         
-        # self.send_notification(
-        #     title=
-        # )
+        self.send_notification(
+            title=self.title
+        )
         
     def start(self):
         termilator_input = CustomInput()
