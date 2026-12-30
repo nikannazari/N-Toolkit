@@ -1665,7 +1665,7 @@ class Notify:
                 "icon": "dialog-information",
                 "urgency": "normal"
             },
-            "success": {
+            "2": {
                 "icon": "emblem-default",
                 "urgency": "normal"
             },
