@@ -1669,7 +1669,7 @@ class Notify:
                 "icon": "emblem-default",
                 "urgency": "normal"
             },
-            "warning": {
+            "3": {
                 "icon": "dialog-warning",
                 "urgency": "normal"
             },
