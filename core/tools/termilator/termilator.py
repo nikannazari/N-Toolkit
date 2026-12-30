@@ -1661,7 +1661,7 @@ class ClipBoard:
 class Notify:
     def __init__(self):
         self.notification_types = {
-            "1": {
+            1: {
                 "icon": "dialog-information",
                 "urgency": "normal"
             },
