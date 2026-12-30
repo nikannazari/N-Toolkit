@@ -1673,7 +1673,7 @@ class Notify:
                 "icon": "dialog-warning",
                 "urgency": "normal"
             },
-            "4": {
+            4: {
                 "icon": "dialog-error",
                 "urgency": "critical"
             }
