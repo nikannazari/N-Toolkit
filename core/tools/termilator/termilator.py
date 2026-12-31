@@ -1854,17 +1854,17 @@ class Notify:
                 err("Input must be a number from 1 to 5")
                 return
         
-        if self.icon == 5:
-            prompt = f"{Fore.MAGENTA}Icon Path{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
-            self.icon_path = input(prompt)
-            
-            self.icon_path = Path(self.icon_path)
-            
-            if not self.icon_path.is_file():
-                err("File does not exists")
-                return    
-            
-            self.icon_path = self.icon_path.resolve()
+            if self.icon == 5:
+                prompt = f"{Fore.MAGENTA}Icon Path{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+                self.icon_path = input(prompt)
+                
+                self.icon_path = Path(self.icon_path)
+                
+                if not self.icon_path.is_file():
+                    err("File does not exists")
+                    return    
+                
+                self.icon_path = self.icon_path.resolve()
             
         self.notification_types_help()
         prompt = f"{Fore.MAGENTA}Duration{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
