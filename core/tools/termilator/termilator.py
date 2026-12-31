@@ -1898,7 +1898,7 @@ class Notify:
             )
 
             self.custom_type = {
-                
+                "icon" : self.icon,
             }
             
         else:
