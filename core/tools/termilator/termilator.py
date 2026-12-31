@@ -1896,7 +1896,10 @@ class Notify:
                 title=self.title,
                 message=self.massage
             )
-        
+
+        else:
+            self.type = self.notification_types[self.type]
+
     def start(self):
         termilator_input = CustomInput()
     
