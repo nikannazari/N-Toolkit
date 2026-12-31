@@ -1838,7 +1838,9 @@ class Notify:
             return
         
         self.type = self.notification_types[self.type]
-        print(self.type)
+        
+        if self.type == 5:
+            pass
         
         self.notification_icons_help()
         prompt = f"{Fore.MAGENTA}Notification Icon{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
