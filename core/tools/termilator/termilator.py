@@ -1882,22 +1882,22 @@ class Notify:
                 warn("You should Enter a number from 1 to 4")
                 return
         
-        if self.duration == 4:
-            prompt = f"{Fore.MAGENTA}Custom Duration (ms){Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
-            self.duration = input(prompt)
-            
-            try:
-                self.duration = int(self.duration)
+            if self.duration == 4:
+                prompt = f"{Fore.MAGENTA}Custom Duration (ms){Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
+                self.duration = input(prompt)
                 
-            except ValueError:
-                err("Wrong input")
-                warn("You should Enter a number")
-                return
-        
-        self.send_notification(
-            title=self.title,
-            message=self.massage
-        )
+                try:
+                    self.duration = int(self.duration)
+                    
+                except ValueError:
+                    err("Wrong input")
+                    warn("You should Enter a number")
+                    return
+            
+            self.send_notification(
+                title=self.title,
+                message=self.massage
+            )
         
     def start(self):
         termilator_input = CustomInput()
