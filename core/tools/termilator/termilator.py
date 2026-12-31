@@ -1897,6 +1897,10 @@ class Notify:
                 message=self.massage
             )
 
+            self.custom_type = {
+                
+            }
+            
         else:
             self.type = self.notification_types[self.type]
 
