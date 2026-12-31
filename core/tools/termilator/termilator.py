@@ -1866,21 +1866,21 @@ class Notify:
                 
                 self.icon_path = self.icon_path.resolve()
             
-        self.notification_types_help()
-        prompt = f"{Fore.MAGENTA}Duration{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
-        
-        try:
-            self.duration = int(input(prompt))
+            self.notification_types_help()
+            prompt = f"{Fore.MAGENTA}Duration{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
             
-        except ValueError:
-            err("Wrong input")
-            warn("You should Enter a number from 1 to 4")
-            return
-        
-        if not self.duration in range(1,5):
-            err("Wrong input")
-            warn("You should Enter a number from 1 to 4")
-            return
+            try:
+                self.duration = int(input(prompt))
+                
+            except ValueError:
+                err("Wrong input")
+                warn("You should Enter a number from 1 to 4")
+                return
+            
+            if not self.duration in range(1,5):
+                err("Wrong input")
+                warn("You should Enter a number from 1 to 4")
+                return
         
         if self.duration == 4:
             prompt = f"{Fore.MAGENTA}Custom Duration (ms){Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
