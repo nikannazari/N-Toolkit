@@ -1837,7 +1837,7 @@ class Notify:
             err("Input must be a number from 1 to 5")
             return
         
-        self.type = self.notification_types[self.type]
+        # self.type = self.notification_types[self.type]
         
         if self.type == 5:
             pass
