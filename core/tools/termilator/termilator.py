@@ -1840,21 +1840,19 @@ class Notify:
         # self.type = self.notification_types[self.type]
         
         if self.type == 5:
-            pass
-        
-        self.notification_icons_help()
-        prompt = f"{Fore.MAGENTA}Notification Icon{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
-        
-        try:
-            self.icon = int(input(prompt))
+            self.notification_icons_help()
+            prompt = f"{Fore.MAGENTA}Notification Icon{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
             
-        except ValueError:
-            err("Input must be a number from 1 to 5")
-            return
+            try:
+                self.icon = int(input(prompt))
+                
+            except ValueError:
+                err("Input must be a number from 1 to 5")
+                return
 
-        if not self.icon in range(1,6):
-            err("Input must be a number from 1 to 5")
-            return
+            if not self.icon in range(1,6):
+                err("Input must be a number from 1 to 5")
+                return
         
         if self.icon == 5:
             prompt = f"{Fore.MAGENTA}Icon Path{Style.RESET_ALL}{Fore.YELLOW} : {Style.RESET_ALL}"
