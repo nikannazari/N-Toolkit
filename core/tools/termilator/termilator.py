@@ -1977,7 +1977,7 @@ class Notify:
                 self.notification_duration_help()
                 
             elif command == "5":
-                self.notification_examples()
+                self.notification_urgency_help()
                 
             elif command == "6":
                 self.notification_examples()    
