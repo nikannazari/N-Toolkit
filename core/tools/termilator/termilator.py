@@ -1979,6 +1979,8 @@ class Notify:
             elif command == "5":
                 self.notification_examples()
                 
+            elif command == "6":
+                self.notification_examples()    
     def send_notification(self , title , message , notification_type="info" , duration=5000 , icon=None):
 
         notification = self.notification_types.get(
