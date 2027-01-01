@@ -1766,33 +1766,33 @@ class Notify:
 {Style.RESET_ALL}""")
         
     def notification_urgency_help(self):
-    print(f"""
-{Fore.CYAN}╔══════════════════════════════════════════════╗
-║{Fore.YELLOW}                URGENCY LEVELS                 {Fore.CYAN}║
-╠══════════════════════════════════════════════╣
-║                                              ║
-║  {Fore.GREEN}1. Low{Style.RESET_ALL}                                     {Fore.CYAN}║
-║     {Fore.WHITE}For unimportant notifications.{Style.RESET_ALL}           {Fore.CYAN}║
-║     {Fore.WHITE}Example: Background task completed.{Style.RESET_ALL}      {Fore.CYAN}║
-║                                              ║
-║  {Fore.GREEN}2. Normal{Style.RESET_ALL}                                  {Fore.CYAN}║
-║     {Fore.WHITE}For regular notifications.{Style.RESET_ALL}              {Fore.CYAN}║
-║     {Fore.WHITE}Example: Download completed.{Style.RESET_ALL}            {Fore.CYAN}║
-║                                              ║
-║  {Fore.GREEN}3. Critical{Style.RESET_ALL}                                {Fore.CYAN}║
-║     {Fore.WHITE}For urgent notifications that need attention.{Style.RESET_ALL} ║
-║     {Fore.WHITE}Example: System error or connection failure.{Style.RESET_ALL} {Fore.CYAN}║
-║                                              ║
-╠══════════════════════════════════════════════╣
-║                 {Fore.YELLOW}USAGE EXAMPLES{Fore.CYAN}                 ║
-╠══════════════════════════════════════════════╣
-║                                              ║
-║  {Fore.GREEN}Low:{Style.RESET_ALL}      --urgency low                  {Fore.CYAN}║
-║  {Fore.GREEN}Normal:{Style.RESET_ALL}   --urgency normal               {Fore.CYAN}║
-║  {Fore.GREEN}Critical:{Style.RESET_ALL} --urgency critical             {Fore.CYAN}║
-║                                              ║
-╚══════════════════════════════════════════════╝
-{Style.RESET_ALL}""")
+        print(f"""
+    {Fore.CYAN}╔══════════════════════════════════════════════╗
+    ║{Fore.YELLOW}                URGENCY LEVELS                 {Fore.CYAN}║
+    ╠══════════════════════════════════════════════╣
+    ║                                              ║
+    ║  {Fore.GREEN}1. Low{Style.RESET_ALL}                                     {Fore.CYAN}║
+    ║     {Fore.WHITE}For unimportant notifications.{Style.RESET_ALL}           {Fore.CYAN}║
+    ║     {Fore.WHITE}Example: Background task completed.{Style.RESET_ALL}      {Fore.CYAN}║
+    ║                                              ║
+    ║  {Fore.GREEN}2. Normal{Style.RESET_ALL}                                  {Fore.CYAN}║
+    ║     {Fore.WHITE}For regular notifications.{Style.RESET_ALL}              {Fore.CYAN}║
+    ║     {Fore.WHITE}Example: Download completed.{Style.RESET_ALL}            {Fore.CYAN}║
+    ║                                              ║
+    ║  {Fore.GREEN}3. Critical{Style.RESET_ALL}                                {Fore.CYAN}║
+    ║     {Fore.WHITE}For urgent notifications that need attention.{Style.RESET_ALL} ║
+    ║     {Fore.WHITE}Example: System error or connection failure.{Style.RESET_ALL} {Fore.CYAN}║
+    ║                                              ║
+    ╠══════════════════════════════════════════════╣
+    ║                 {Fore.YELLOW}USAGE EXAMPLES{Fore.CYAN}                 ║
+    ╠══════════════════════════════════════════════╣
+    ║                                              ║
+    ║  {Fore.GREEN}Low:{Style.RESET_ALL}      --urgency low                  {Fore.CYAN}║
+    ║  {Fore.GREEN}Normal:{Style.RESET_ALL}   --urgency normal               {Fore.CYAN}║
+    ║  {Fore.GREEN}Critical:{Style.RESET_ALL} --urgency critical             {Fore.CYAN}║
+    ║                                              ║
+    ╚══════════════════════════════════════════════╝
+    {Style.RESET_ALL}""")
 
     def notification_examples(self):
         print(f"""
