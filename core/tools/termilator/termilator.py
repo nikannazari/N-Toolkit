@@ -1839,8 +1839,8 @@ class Notify:
     ║  {Fore.GREEN}2.{Style.RESET_ALL} Notification Types Help                  {Fore.CYAN}║
     ║  {Fore.GREEN}3.{Style.RESET_ALL} Icons Help                               {Fore.CYAN}║
     ║  {Fore.GREEN}4.{Style.RESET_ALL} Duration Help                            {Fore.CYAN}║
-    ║  {Fore.GREEN}4.{Style.RESET_ALL} Duration Help                            {Fore.CYAN}║
-    ║  {Fore.GREEN}5.{Style.RESET_ALL} Notification Examples                    {Fore.CYAN}║
+    ║  {Fore.GREEN}5.{Style.RESET_ALL} Duration Help                            {Fore.CYAN}║
+    ║  {Fore.GREEN}6.{Style.RESET_ALL} Notification Examples                    {Fore.CYAN}║
     ║                                              ║
     ║  {Fore.RED}0.{Style.RESET_ALL} Back                                     {Fore.CYAN}║
     ╚══════════════════════════════════════════════╝
